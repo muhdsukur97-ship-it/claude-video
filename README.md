@@ -93,3 +93,18 @@ The storyboard is 25 s (5/8/6/6). The TTS read of scene 2's line needs about 9.3
 ### Using the real product box
 The box in the video is a drawn placeholder. Save the pack shot as `public/talbinah/product.png` (transparent PNG is best), set `PRODUCT_IMAGE = "talbinah/product.png"` in `src/talbinah/config.ts`, and re-render:
 `npx remotion render src/index.ts TalbinahAd out/talbinah.mp4 --codec=h264 --crf=18 --browser-executable=$REMOTION_CHROME`
+
+---
+
+# Narrator tool (any story, male or female voice)
+
+`scripts/narrate.py` voices any script in the "TikTok storyteller" style: casual Malay, ~3 words/s, tight pauses,
+loud and even. It uses ElevenLabs (key as a Network secret for `api.elevenlabs.io`, header `xi-api-key`).
+
+```
+python3 scripts/narrate.py voices --gender male                  # shortlist of Malay storyteller voices + preview links
+python3 scripts/narrate.py add <owner> <voice_id> --name "Narrator Lelaki"
+python3 scripts/narrate.py speak --script story.txt --voice-id <voice_id> --out public/story/vo
+```
+`story.txt`: one line per scene, e.g. `s1: [calm] Malam tu, Firdaus tak boleh tidur.` ([tags] steer the delivery).
+Output: `s1.mp3 …` plus `vo.json` with durations, ready for Whisper word timing and a Remotion composition.
