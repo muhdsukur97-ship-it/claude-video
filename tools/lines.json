@@ -1,0 +1,140 @@
+[
+ {
+  "id": "s1",
+  "text": "Eh! Macam bunyi durian jatuh je tadi. Rezeki malam ni!",
+  "say": [
+   "eh",
+   "macam bunyi durian jatuh je tadi",
+   "rezeki malam ni"
+  ],
+  "subs": [
+   "Eh!",
+   "Macam bunyi durian jatuh je tadi.",
+   "Rezeki malam ni!"
+  ]
+ },
+ {
+  "id": "s2",
+  "text": "Alamak, gelapnya! Mana aku letak lampu ni? Macam mana nak cari durian?",
+  "say": [
+   "alamak gelapnya",
+   "mana aku letak lampu ni",
+   "macam mana nak cari durian"
+  ],
+  "subs": [
+   "Alamak, gelapnya!",
+   "Mana aku letak lampu ni?",
+   "Macam mana nak cari durian?"
+  ]
+ },
+ {
+  "id": "s3",
+  "text": "Eh, jap! Hari tu aku ada pinjam lampu LED dekat Azman. Lampu tu ada dalam kereta!",
+  "say": [
+   "eh jap",
+   "hari tu aku ada pinjam lampu el i di dekat azman",
+   "lampu tu ada dalam kereta"
+  ],
+  "subs": [
+   "Eh, jap!",
+   "Hari tu aku ada pinjam lampu LED dekat Azman.",
+   "Lampu tu ada dalam kereta!"
+  ]
+ },
+ {
+  "id": "s4",
+  "text": "Haa! Nasib baik ada lampu ni. Terang betul! Bukan tu je, lampu ni boleh tahan 12 hingga 14 jam tau!",
+  "say": [
+   "haa",
+   "nasib baik ada lampu ni",
+   "terang betul",
+   "bukan tu je lampu ni boleh tahan dua belas hingga empat belas jam tau"
+  ],
+  "subs": [
+   "Haa!",
+   "Nasib baik ada lampu ni.",
+   "Terang betul!",
+   "Bukan tu je, lampu ni boleh tahan 12 hingga 14 jam tau!"
+  ]
+ },
+ {
+  "id": "s5a",
+  "text": "Nak cas pun senang! Boleh guna tenaga solar ataupun charge guna kabel Type-C.",
+  "say": [
+   "nak cas pun senang",
+   "boleh guna tenaga solar",
+   "ataupun cas guna kabel taip si"
+  ],
+  "subs": [
+   "Nak cas pun senang!",
+   "Boleh guna tenaga solar",
+   "ataupun charge guna kabel Type-C."
+  ]
+ },
+ {
+  "id": "s5b",
+  "text": "Bateri pula 4800mAh, memang besar!",
+  "say": [
+   "bateri pula empat ribu lapan ratus em ei ec",
+   "memang besar"
+  ],
+  "subs": [
+   "Bateri pula 4800mAh,",
+   "memang besar!"
+  ]
+ },
+ {
+  "id": "s5c",
+  "text": "Paling best, lampu ni boleh jadikan power bank tau! Bukan sekadar lampu biasa!",
+  "say": [
+   "paling bes lampu ni boleh jadikan pawer beng tau",
+   "bukan sekadar lampu biasa"
+  ],
+  "subs": [
+   "Paling best, lampu ni boleh jadikan power bank tau!",
+   "Bukan sekadar lampu biasa!"
+  ]
+ },
+ {
+  "id": "s5d",
+  "text": "Ada 4 mod, 3 warna cahaya, paparan bateri digital, kalis air IP65 lagi!",
+  "say": [
+   "ada empat mod tiga warna cahaya",
+   "paparan bateri digital",
+   "kalis air ai pi enam puluh lima lagi"
+  ],
+  "subs": [
+   "Ada 4 mod, 3 warna cahaya,",
+   "paparan bateri digital,",
+   "kalis air IP65 lagi!"
+  ]
+ },
+ {
+  "id": "s6a",
+  "text": "Haa, akhirnya jumpa pun durian aku!",
+  "say": [
+   "haa",
+   "akhirnya jumpa pun durian aku"
+  ],
+  "subs": [
+   "Haa,",
+   "akhirnya jumpa pun durian aku!"
+  ]
+ },
+ {
+  "id": "s6b",
+  "text": "Korang yang nak lampu macam ni, boleh dapatkan dekat beg kuning sekarang! Harga tengah murah tu! Jangan lepaskan peluang!",
+  "say": [
+   "korang yang nak lampu macam ni",
+   "boleh dapatkan dekat beg kuning sekarang",
+   "harga tengah murah tu",
+   "jangan lepaskan peluang"
+  ],
+  "subs": [
+   "Korang yang nak lampu macam ni,",
+   "boleh dapatkan dekat beg kuning sekarang!",
+   "Harga tengah murah tu!",
+   "Jangan lepaskan peluang!"
+  ]
+ }
+]
