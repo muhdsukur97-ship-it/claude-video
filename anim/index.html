@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Storage Box TikTok animation</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas, #fade { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #fade { opacity: 0; }
+  .ov { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center;
+        font-family: 'Inter', sans-serif; opacity: 0; will-change: transform, opacity; }
+  .pill { background: #e5232a; color: #fff; font-weight: 900; border-radius: 28px; padding: 18px 40px;
+          box-shadow: 0 10px 30px rgba(0,0,0,.35); text-align: center; line-height: 1.12; }
+  .big { font-size: 86px; }
+  .mid { font-size: 74px; }
+  .outline { color: #fff; font-weight: 900; text-align: center; line-height: 1.1;
+             -webkit-text-stroke: 3px #141418; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+  .sub { position: absolute; left: 90px; width: 900px; top: 1500px; display: flex; justify-content: center; opacity: 0; }
+  .sub span { background: rgba(0,0,0,.6); color: #fff; font: 600 44px/1.3 'Inter', sans-serif; padding: 16px 30px;
+              border-radius: 22px; text-align: center; }
+  .check { display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.95); color: #141418;
+           font: 800 52px 'Inter', sans-serif; border-radius: 60px; padding: 14px 40px 14px 16px; margin: 12px 0;
+           box-shadow: 0 10px 28px rgba(0,0,0,.28); opacity: 0; }
+  .check i { width: 66px; height: 66px; border-radius: 50%; background: #22b14c; display: flex; align-items: center;
+             justify-content: center; font-style: normal; color: #fff; font-size: 44px; font-weight: 900; }
+  #checks { position: absolute; left: 60px; top: 190px; display: flex; flex-direction: column; align-items: flex-start; }
+  .badges { flex-direction: row; justify-content: center; gap: 26px; }
+  .badge { opacity: 0; }
+  .cod { background: linear-gradient(#ff3b3b, #d91a22); border-radius: 26px; padding: 14px 26px; transform: rotate(-4deg);
+         box-shadow: 0 10px 26px rgba(0,0,0,.35); text-align: center; }
+  .cod b { display: block; font: 900 84px/1 'Inter'; color: #ffd600; -webkit-text-stroke: 3px #8a0d10; paint-order: stroke fill; }
+  .cod small { display: block; font: 900 24px 'Inter'; color: #fff; background: #b30f15; border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
+  .war { width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #e6b84a 55%, #a87a1c);
+         display: flex; flex-direction: column; align-items: center; justify-content: center; color: #2a1e08;
+         box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 0 0 7px #fff6d8; font: 900 26px/1.05 'Inter'; text-align: center; }
+  .war b { font-size: 76px; line-height: .9; }
+  .ship { background: linear-gradient(#ff3b3b, #d91a22); border-radius: 26px; padding: 14px 26px; transform: rotate(3deg);
+          box-shadow: 0 10px 26px rgba(0,0,0,.35); text-align: center; }
+  .ship b { display: block; font: 900 italic 76px/1 'Inter'; color: #ffd600; -webkit-text-stroke: 3px #8a0d10; paint-order: stroke fill; }
+  .ship small { display: block; font: 900 italic 28px 'Inter'; color: #fff; margin-top: 4px; }
+  .paylater { background: #111; color: #fff; font: 800 58px 'Inter'; border-radius: 22px; padding: 14px 34px;
+              box-shadow: 0 0 0 4px #25f4ee inset, 0 10px 26px rgba(0,0,0,.4); }
+  .paylater span { color: #fe2c55; }
+  .inst { margin-top: 22px; background: linear-gradient(90deg, #5ec8ff, #9fdcff); color: #0b2440; font: 900 44px/1.1 'Inter';
+          border-radius: 60px; padding: 16px 40px; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+  .cta1 { font: 900 96px 'Inter'; color: #ffd600; -webkit-text-stroke: 4px #141418; paint-order: stroke fill;
+          text-shadow: 0 8px 22px rgba(0,0,0,.5); }
+  .cta2 { margin-top: 26px; background: #fff; color: #e5232a; font: 900 70px 'Inter'; border-radius: 80px; padding: 22px 60px;
+          box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .offer { font: 800 60px/1.25 'Inter'; color: #fff; -webkit-text-stroke: 3px #141418; paint-order: stroke fill;
+           text-shadow: 0 6px 18px rgba(0,0,0,.6); opacity: 0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <img id="fade" alt="">
+  <!-- Scene 1 -->
+  <div class="ov" id="o1a" style="top:560px"><div class="pill big">Bilik bersepah…</div></div>
+  <div class="ov" id="o1b" style="top:720px"><div class="outline" style="font-size:84px">takde ruang<br>nak simpan 😩</div></div>
+  <!-- Scene 2 -->
+  <div class="ov" id="o2" style="top:230px"><div class="pill big">Jumpa solusi ni… 👀</div></div>
+  <!-- Scene 3 -->
+  <div id="checks">
+    <div class="check" id="c0"><i>✓</i>Large Capacity</div>
+    <div class="check" id="c1"><i>✓</i>Foldable Structure</div>
+    <div class="check" id="c2"><i>✓</i>Silent Rollers</div>
+  </div>
+  <!-- Scene 4 -->
+  <div class="ov" id="o4" style="top:230px"><div class="pill mid">Bilik terus kemas<br>dalam 5 minit! ✨</div></div>
+  <!-- Scene 5 -->
+  <div class="ov" id="o5" style="top:170px"><div class="pill big">Worth it gila! 🔥</div></div>
+  <div class="ov badges" id="o5b" style="top:1060px;opacity:1">
+    <div class="badge cod" id="b0"><b>COD</b><small>CASH ON DELIVERY</small></div>
+    <div class="badge war" id="b1"><b>1</b>MONTH<br>WARRANTY</div>
+    <div class="badge ship" id="b2"><b>24HOURS</b><small>FAST SHIPPING</small></div>
+  </div>
+  <div class="ov" id="o5c" style="top:1320px;opacity:1">
+    <div class="offer" id="l0" style="color:#ffd600">COD Available</div>
+    <div class="offer" id="l1">24 Hours Fast Shipping</div>
+    <div class="offer" id="l2">1 Month Warranty</div>
+  </div>
+  <!-- Scene 6 -->
+  <div class="ov" id="o6a" style="top:170px"><div class="paylater">TikTok <span>PayLater</span></div>
+    <div class="inst">0% Installments<br>Up To 6 Months</div></div>
+  <div class="ov" id="o6b" style="top:1330px"><div class="cta1">Dapatkan Sekarang!</div><div class="cta2">Klik keranjang 🛒</div></div>
+  <!-- Voiceover subtitles -->
+  <div class="sub" id="sub"><span id="subt"></span></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

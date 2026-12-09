@@ -1,2 +1,4 @@
 out/preview_*.jpg
 __pycache__/
+out/anim_frames/
+out/anim_preview/
