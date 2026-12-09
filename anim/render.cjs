@@ -43,9 +43,12 @@ async function shot(p, t, file) { await p.evaluate((t) => window.renderAt(t), t)
         if (++done % 30 === 0) console.log(`${done}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`); }
     }));
     const mp4 = path.join(OUT, 'storage_box_tiktok_3d.mp4');
+    // soundtrack from anim/audio/build_audio.py (voiceover + music); silent track if it has not been built
+    const mix = path.join(OUT, 'audio_mix.wav');
+    const audioIn = fs.existsSync(mix) ? ['-i', mix] : ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo'];
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'),
-      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', mp4]);
+      ...audioIn, '-map', '0:v', '-map', '1:a', '-t', String(DUR), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', mp4]);
     console.log('wrote', mp4);
   }
   await browser.close(); srv.close();

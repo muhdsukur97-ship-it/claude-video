@@ -628,12 +628,12 @@ function fillWhite(ks = [1, 1, 1, 1]) {
 }
 const bodyY = (b) => b.g.position.y + WH;
 
-const SCENES = [
-  { s: 0, e: 4, f: scene1 }, { s: 4, e: 6.3, f: scene2a }, { s: 6.3, e: 8, f: scene2b },
-  { s: 8, e: 10.3, f: scene3a }, { s: 10.3, e: 12.6, f: scene3b }, { s: 12.6, e: 15, f: scene3c },
-  { s: 15, e: 18.2, f: scene4a }, { s: 18.2, e: 20.3, f: scene4b }, { s: 20.3, e: 21, f: scene4c },
-  { s: 21, e: 28, f: scene5 }, { s: 28, e: 30.01, f: scene6 },
-];
+const TIMING = await (await fetch('./timing.json')).json();
+const VO = await (await fetch('./audio/vo_lines.json')).json();
+const SCENE_FNS = { s1: scene1, s2a: scene2a, s2b: scene2b, s3a: scene3a, s3b: scene3b, s3c: scene3c,
+  s4a: scene4a, s4b: scene4b, s4c: scene4c, s5: scene5, s6: scene6 };
+const SCENES = TIMING.scenes.map((c) => ({ ...c, f: SCENE_FNS[c.name] }));
+const SC = Object.fromEntries(SCENES.map((c) => [c.name, c]));
 
 // S1: sitting on the bed's foot end, hands gripping her head (seen from behind), pan to the messy room
 function scene1(lt) {
@@ -804,25 +804,20 @@ function scene6(lt) {
 const $ = (id) => document.getElementById(id);
 function show(el, a, dy = 0, sc = 1) { el.style.opacity = a; el.style.transform = `translateY(${dy}px) scale(${sc})`; }
 const win = (t, t0, t1, fi = 0.3, fo = 0.25) => clamp((t - t0) / fi) * clamp((t1 - t) / fo);
-const SUBS = [
-  [0.4, 4.0, 'Pakaian, bantal, selimut… semua berselerak. Almari penuh, takde tempat nak simpan.'],
-  [4.3, 8.0, 'Sampai aku jumpa box ni… nampak simple je tapi capacity besar.'],
-  [8.3, 15.0, 'Muat selimut, bantal, baju… semua masuk. Roda senyap, senang nak tolak.'],
-  [15.3, 21.0, 'Tolak je… senyap. Lipat bila tak guna. Bilik terus nampak luas.'],
-  [21.2, 24.2, 'Sekarang bilik aku kemas. Korang yang bilik bersepah, cuba box ni. Worth it gila!'],
-];
+const SUBS = VO.map((v, i) => [TIMING.vo_start[i], TIMING.vo_start[i] + v.dur + 0.15, v.text]).slice(0, 5);
 function overlays(t) {
-  const a1 = win(t, 0.3, 3.9); show($('o1a'), a1, 0, 0.85 + 0.15 * backOut((t - 0.3) / 0.5));
-  const a1b = win(t, 0.8, 3.9); show($('o1b'), a1b, (1 - ease(a1b)) * 30);
-  show($('o2'), win(t, 4.3, 7.95), 0, 0.85 + 0.15 * backOut((t - 4.3) / 0.5));
-  [8.4, 10.5, 12.8].forEach((s, i) => { const k = backOut((t - s) / 0.45); const a = clamp((t - s) / 0.2) * clamp((14.95 - t) / 0.25); const el = $('c' + i); el.style.opacity = a; el.style.transform = `translateX(${(1 - k) * -500}px)`; });
-  const a4 = win(t, 15.4, 20.95); show($('o4'), a4, (1 - ease(a4)) * 40);
-  show($('o5'), win(t, 21.3, 27.95), 0, 0.85 + 0.15 * backOut((t - 21.3) / 0.5));
-  [24.3, 24.7, 25.1].forEach((s, i) => { const el = $('b' + i); const k = backOut((t - s) / 0.5); el.style.opacity = clamp((t - s) / 0.15) * clamp((27.95 - t) / 0.2); el.style.transform = `scale(${Math.max(0, k)})`; });
-  [24.4, 24.9, 25.4].forEach((s, i) => { const el = $('l' + i); const a = clamp((t - s) / 0.3) * clamp((27.95 - t) / 0.2); el.style.opacity = a; el.style.transform = `translateY(${(1 - ease(a)) * 20}px)`; });
-  show($('o6a'), clamp((t - 28.05) / 0.25), 0, backOut((t - 28.05) / 0.45));
-  const a6 = clamp((t - 28.3) / 0.3); show($('o6b'), a6, 0, 1 + 0.04 * Math.sin(t * 10) * a6);
-  const sub = SUBS.find(([s, e]) => t >= s && t < e);
+  const { s1, s2a, s2b, s3a, s3b, s3c, s4a, s4c, s5, s6 } = SC;
+  const a1 = win(t, s1.s + 0.3, s1.e - 0.1); show($('o1a'), a1, 0, 0.85 + 0.15 * backOut((t - s1.s - 0.3) / 0.5));
+  const a1b = win(t, s1.s + 0.8, s1.e - 0.1); show($('o1b'), a1b, (1 - ease(a1b)) * 30);
+  show($('o2'), win(t, s2a.s + 0.3, s2b.e - 0.05), 0, 0.85 + 0.15 * backOut((t - s2a.s - 0.3) / 0.5));
+  [s3a.s + 0.4, s3b.s + 0.3, s3c.s + 0.3].forEach((st, i) => { const k = backOut((t - st) / 0.45); const a = clamp((t - st) / 0.2) * clamp((s3c.e - 0.05 - t) / 0.25); const el = $('c' + i); el.style.opacity = a; el.style.transform = `translateX(${(1 - k) * -500}px)`; });
+  const a4 = win(t, s4a.s + 0.4, s4c.e - 0.05); show($('o4'), a4, (1 - ease(a4)) * 40);
+  show($('o5'), win(t, s5.s + 0.3, s5.e - 0.05), 0, 0.85 + 0.15 * backOut((t - s5.s - 0.3) / 0.5));
+  [3.2, 3.6, 4.0].forEach((d, i) => { const st = s5.s + d; const el = $('b' + i); const k = backOut((t - st) / 0.5); el.style.opacity = clamp((t - st) / 0.15) * clamp((s5.e - 0.05 - t) / 0.2); el.style.transform = `scale(${Math.max(0, k) * 0.85})`; });
+  [3.4, 3.9, 4.4].forEach((d, i) => { const st = s5.s + d; const el = $('l' + i); const a = clamp((t - st) / 0.3) * clamp((s5.e - 0.05 - t) / 0.2); el.style.opacity = a; el.style.transform = `translateY(${(1 - ease(a)) * 20}px)`; });
+  show($('o6a'), clamp((t - s6.s - 0.05) / 0.25), 0, backOut((t - s6.s - 0.05) / 0.45));
+  const a6 = clamp((t - s6.s - 0.3) / 0.3); show($('o6b'), a6, 0, 1 + 0.04 * Math.sin(t * 10) * a6);
+  const sub = SUBS.find(([st, e]) => t >= st && t < e);
   $('sub').style.opacity = sub ? win(t, sub[0], sub[1], 0.2, 0.2) : 0;
   if (sub) $('subt').textContent = sub[2];
 }
@@ -831,7 +826,7 @@ function overlays(t) {
 const XF = 0.35;
 const fade = $('fade');
 function sceneAt(t) { for (let i = SCENES.length - 1; i >= 0; i--) if (t >= SCENES[i].s) return i; return 0; }
-function draw(i, t) { resetAll(); SCENES[i].f(t - SCENES[i].s); renderer.render(scene, camera); }
+function draw(i, t) { const c = SCENES[i]; resetAll(); c.f((t - c.s) * c.d0 / (c.e - c.s)); renderer.render(scene, camera); }
 window.renderAt = async (t) => {
   const i = sceneAt(t);
   overlays(t);
