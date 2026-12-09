@@ -23,6 +23,15 @@ as its own clip, then cut them together.
 4. Set aspect ratio to **9:16** and length to the clip's duration. Generate 3–4
    takes per scene and keep the one where the torch matches best.
 
+### Want 2D instead of 3D?
+In every prompt below, replace "premium 3D animated film style" with:
+> clean 2D cartoon animation, flat vector colours with soft cel shading, bold
+> clean outlines, expressive cartoon faces, smooth 24 fps character animation,
+> warm festive colour palette
+
+and add "2D, hand-drawn cartoon, flat colours" to the start of each scene
+prompt. Use `omar_pelita_2d.mp4` as the timing reference.
+
 ### CHARACTER LOCK (paste into every scene)
 > Omar, a friendly young Malay man in his mid-20s, premium 3D animated film style.
 > Wavy, voluminous dark-brown/black hair swept up at the front; thick dark
