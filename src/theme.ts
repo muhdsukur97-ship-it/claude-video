@@ -4,6 +4,7 @@ import { continueRender, delayRender, staticFile } from "remotion";
 const FONTS = [
   { family: "Montserrat", file: "fonts/Montserrat-latin.woff2", weight: "100 900" },
   { family: "Anton", file: "fonts/Anton-latin.woff2", weight: "400" },
+  { family: "Fredoka", file: "fonts/Fredoka-latin.woff2", weight: "300 700" },
 ];
 
 if (typeof document !== "undefined") {

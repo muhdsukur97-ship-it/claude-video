@@ -48,3 +48,28 @@ anchored 40 px above the bottom limit and capped at two lines.
 - **Line accents**: wind streaks plus a small punch-in zoom on every new lyric line, a slow push-in over the whole clip, and a light contrast/saturation grade.
 
 Fonts (Montserrat, Anton; SIL OFL) are vendored in `public/fonts` so renders work offline.
+
+---
+
+# Susu Kambing Talbinah: 2D cartoon ad
+
+**Final render:** [`out/talbinah.mp4`](out/talbinah.mp4), 1080×1920, 30 fps, 28.5 s.
+Remotion composition `TalbinahAd` (`TalbinahAdSafeZones` shows the safe-area overlay).
+
+| Scene | What happens | On-screen text |
+|---|---|---|
+| 1 Hook | Stressed mum (stress scribble, sweat drop, hand to forehead); boy pouts and shoves the milk away; the box peeks in on "cuba yang ni!" | ANAK TOLAK SUSU? 😩 |
+| 2 Produk | Mum holds up the dark-blue box on a sunburst; barley, dates, honey and pomegranate pop in as each is named | Susu Kambing + Kurma Ajwa + Barli, plus ✓ Halal / ✓ 0% Lemak Trans / ✓ Tiada Tambahan Gula Putih in sync with the voiceover |
+| 3 Seisi keluarga | Dad, mum and two kids sip milk under a warm lamp, ending with milk moustaches and floating hearts | Sesuai untuk SEISI KELUARGA 👨 👩 👧 👦 |
+| 4 CTA | Hero box with confetti, five mini boxes counting in, a "JIMAT RM100!" burst | 5 BOX = RM150 (RM30/box) 🔥 and a yellow "Tekan troli kuning 👇" pill |
+
+### Audio
+- **Voiceover:** `python3 talbinah/voiceover.py` (Google TTS, Malay), generated phrase by phrase so the pauses are short, then sped up at most 1.3×. `python3 talbinah/vo_timing.py` adds Whisper word timestamps, which drive when the ingredients, chips, badge and CTA appear.
+- **Music and SFX:** `python3 talbinah/music.py 30` synthesizes an original ukulele/marimba bed plus pop, sparkle, whoosh and ding effects, so there are no licensing issues. The music ducks under the voiceover.
+
+### Timing note
+The storyboard is 25 s (5/8/6/6). The TTS read of scene 2's line needs about 9.3 s even at 1.3×, so scene 2 runs 10 s and scene 4 holds about 7 s for the CTA. Scene lengths are computed from the voiceover (`src/talbinah/timeline.ts`). Drop in a real recorded voiceover with the same file names and the scenes shrink back toward the storyboard timing.
+
+### Using the real product box
+The box in the video is a drawn placeholder. Save the pack shot as `public/talbinah/product.png` (transparent PNG is best), set `PRODUCT_IMAGE = "talbinah/product.png"` in `src/talbinah/config.ts`, and re-render:
+`npx remotion render src/index.ts TalbinahAd out/talbinah.mp4 --codec=h264 --crf=18 --browser-executable=$REMOTION_CHROME`

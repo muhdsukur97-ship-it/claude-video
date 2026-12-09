@@ -1,0 +1,285 @@
+{
+ "s1": {
+  "text": "Anak susah nak minum susu? Mak-mak, cuba yang ni!",
+  "tempo": 1.12,
+  "duration": 3.768,
+  "words": [
+   {
+    "text": "Anak",
+    "start": 0.0,
+    "end": 0.28
+   },
+   {
+    "text": "susah",
+    "start": 0.28,
+    "end": 0.72
+   },
+   {
+    "text": "nak",
+    "start": 0.72,
+    "end": 0.78
+   },
+   {
+    "text": "minum",
+    "start": 0.78,
+    "end": 1.14
+   },
+   {
+    "text": "susu?",
+    "start": 1.14,
+    "end": 1.68
+   },
+   {
+    "text": "Mak",
+    "start": 1.68,
+    "end": 2.14
+   },
+   {
+    "text": "-mak,",
+    "start": 2.14,
+    "end": 2.54
+   },
+   {
+    "text": "cuba",
+    "start": 2.58,
+    "end": 3.1
+   },
+   {
+    "text": "yang",
+    "start": 3.1,
+    "end": 3.22
+   },
+   {
+    "text": "ni!",
+    "start": 3.22,
+    "end": 3.42
+   }
+  ]
+ },
+ "s2": {
+  "text": "Susu Kambing Talbinah. Campuran susu kambing, barli, kurma ajwa dan madu. Halal, kosong peratus lemak trans, tiada tambahan gula putih.",
+  "tempo": 1.3,
+  "duration": 9.312,
+  "words": [
+   {
+    "text": "Susu",
+    "start": 0.0,
+    "end": 0.34
+   },
+   {
+    "text": "Kambing",
+    "start": 0.34,
+    "end": 0.7
+   },
+   {
+    "text": "Talbinah.",
+    "start": 0.7,
+    "end": 1.34
+   },
+   {
+    "text": "Campuran",
+    "start": 1.36,
+    "end": 1.9
+   },
+   {
+    "text": "susu",
+    "start": 1.9,
+    "end": 2.26
+   },
+   {
+    "text": "kambing,",
+    "start": 2.26,
+    "end": 2.78
+   },
+   {
+    "text": "barli,",
+    "start": 2.78,
+    "end": 3.44
+   },
+   {
+    "text": "kurma",
+    "start": 3.5,
+    "end": 4.0
+   },
+   {
+    "text": "ajwa",
+    "start": 4.0,
+    "end": 4.4
+   },
+   {
+    "text": "dan",
+    "start": 4.4,
+    "end": 4.58
+   },
+   {
+    "text": "madu.",
+    "start": 4.58,
+    "end": 5.12
+   },
+   {
+    "text": "Halal,",
+    "start": 5.16,
+    "end": 5.88
+   },
+   {
+    "text": "kosong",
+    "start": 5.9,
+    "end": 6.38
+   },
+   {
+    "text": "peratus",
+    "start": 6.38,
+    "end": 6.68
+   },
+   {
+    "text": "lemak",
+    "start": 6.68,
+    "end": 7.12
+   },
+   {
+    "text": "trans,",
+    "start": 7.12,
+    "end": 7.32
+   },
+   {
+    "text": "tiada",
+    "start": 7.62,
+    "end": 7.92
+   },
+   {
+    "text": "tambahan",
+    "start": 7.92,
+    "end": 8.44
+   },
+   {
+    "text": "gula",
+    "start": 8.44,
+    "end": 8.7
+   },
+   {
+    "text": "putih.",
+    "start": 8.7,
+    "end": 9.16
+   }
+  ]
+ },
+ "s3": {
+  "text": "Sesuai untuk seisi keluarga. Dari ayah, mak, sampai anak-anak.",
+  "tempo": 1.12,
+  "duration": 5.064,
+  "words": [
+   {
+    "text": "Dari",
+    "start": 1.7,
+    "end": 2.5
+   },
+   {
+    "text": "ayah,",
+    "start": 2.5,
+    "end": 3.18
+   },
+   {
+    "text": "mak,",
+    "start": 3.18,
+    "end": 3.52
+   },
+   {
+    "text": "sampai",
+    "start": 3.68,
+    "end": 4.08
+   },
+   {
+    "text": "anak",
+    "start": 4.08,
+    "end": 4.44
+   },
+   {
+    "text": "-anak.",
+    "start": 4.44,
+    "end": 4.9
+   }
+  ]
+ },
+ "s4": {
+  "text": "Beli lima box je, seratus lima puluh ringgit, jimat seratus ringgit! Tekan troli kuning sekarang!",
+  "tempo": 1.3,
+  "duration": 6.096,
+  "words": [
+   {
+    "text": "Beli",
+    "start": 0.0,
+    "end": 0.3
+   },
+   {
+    "text": "lima",
+    "start": 0.3,
+    "end": 0.62
+   },
+   {
+    "text": "box",
+    "start": 0.62,
+    "end": 0.84
+   },
+   {
+    "text": "je,",
+    "start": 0.84,
+    "end": 1.08
+   },
+   {
+    "text": "seratus",
+    "start": 1.3,
+    "end": 1.86
+   },
+   {
+    "text": "lima",
+    "start": 1.86,
+    "end": 2.24
+   },
+   {
+    "text": "puluh",
+    "start": 2.24,
+    "end": 2.42
+   },
+   {
+    "text": "ringgit,",
+    "start": 2.42,
+    "end": 2.84
+   },
+   {
+    "text": "jimat",
+    "start": 2.84,
+    "end": 3.32
+   },
+   {
+    "text": "seratus",
+    "start": 3.32,
+    "end": 3.74
+   },
+   {
+    "text": "ringgit!",
+    "start": 3.74,
+    "end": 4.22
+   },
+   {
+    "text": "Tekan",
+    "start": 4.24,
+    "end": 4.72
+   },
+   {
+    "text": "troli",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "kuning",
+    "start": 5.04,
+    "end": 5.42
+   },
+   {
+    "text": "sekarang!",
+    "start": 5.42,
+    "end": 5.6
+   }
+  ]
+ }
+}
