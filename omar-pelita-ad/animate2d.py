@@ -1099,11 +1099,54 @@ def camera(ctx, zoom, cx, cy, rot=0.0, shake=(0, 0)):
 
 
 # ======================================================================= dialogue
+VOICE_FILE = os.path.join(HERE, "assets", "voice_omar.mp3")
+
+
+def _load_voice():
+    if not os.path.exists(VOICE_FILE):
+        return None, None
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE_FILE, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    v = np.frombuffer(pcm, dtype=np.float32).astype(np.float64)
+    hop = SR // 200  # 5 ms loudness envelope drives the mouth
+    m = len(v) // hop
+    rms = np.sqrt(np.mean(v[: m * hop].reshape(m, hop) ** 2, axis=1))
+    rms = np.convolve(rms, np.ones(4) / 4, "same")
+    ref = np.percentile(rms[rms > rms.max() * 0.05], 90)
+    return v, rms / ref
+
+
+VOICE, VENV = _load_voice()
+
+# Word start times (seconds) inside voice_omar.mp3 for every script word, plus
+# the end of the line's audio. Taken from a word-level transcription of the
+# ElevenLabs recording. A new recording needs new numbers here.
+TIMING = {
+    "L1": [0.00, 1.00, 1.64, 1.86, 3.02, 3.15, 3.68, 3.86, 4.25],
+    "L2a": [4.92, 5.55, 5.85, 6.06, 6.28, 6.66, 7.70, 7.92, 8.16, 8.72, 9.11],
+    "L2b": [9.50, 9.72, 9.88, 10.20, 10.94, 11.08, 11.50, 11.78, 12.08, 12.36, 12.85],
+    "L3": [13.32, 13.64, 14.10, 14.42, 14.56, 14.70, 14.96, 15.40, 15.77],
+    "L6a": [16.22, 16.46, 16.98, 17.44, 17.80, 18.49, 18.76, 19.54, 19.72, 20.28, 20.56, 21.03],
+    "L6b": [21.49, 21.62, 21.82, 23.12, 23.44, 23.58, 23.76, 24.18, 24.56],
+    "L6c": [24.97, 25.42, 25.84, 26.14, 26.46, 27.20],
+}
+
+
 class Line:
-    def __init__(self, text, start, rate=6.0):
+    def __init__(self, text, start, timing=None, rate=6.0):
         self.text, self.start, self.words = text, start, []
+        words = text.split()
+        self.voiced = timing is not None and VOICE is not None
+        if self.voiced:
+            assert len(timing) == len(words) + 1, text
+            self.v0, self.vend = timing[0], timing[-1]
+            for i, w in enumerate(words):
+                vow = re.findall(r"[aeiou]+", w.lower()) or ["a"]
+                self.words.append((w, start + timing[i] - self.v0, start + timing[i + 1] - self.v0, vow))
+            self.end = start + self.vend - self.v0
+            return
         t = start
-        for w in text.split():
+        for w in words:
             vow = re.findall(r"[aeiou]+", w.lower()) or ["a"]
             d = len(vow) / rate
             self.words.append((w, t, t + d, vow))
@@ -1115,6 +1158,16 @@ class Line:
         self.end = self.words[-1][2]
 
     def mouth(self, t):
+        if self.voiced:  # lip-sync from the real voice loudness
+            i = int((self.v0 + t - self.start) * 200)
+            e = VENV[i] if 0 <= i < len(VENV) else 0.0
+            op = clamp((e - 0.08) * 1.15) * 0.85
+            rnd = 0.0
+            for w, a, b, vow in self.words:
+                if a <= t < b:
+                    k = int(clamp((t - a) / max(b - a, 1e-3), 0, 0.999) * len(vow))
+                    rnd = 1.0 if vow[k][0] in "ou" else 0.0
+            return op, rnd
         for w, a, b, vow in self.words:
             if a <= t < b:
                 n = len(vow)
@@ -1252,19 +1305,19 @@ def bag_icon(ctx, x, y, s, a=1.0):
 
 
 # ======================================================================= timeline
-L1 = Line("Fuhh... lega dapat berbuka. Tak sabar nak raya!", 0.7)
-S2 = L1.end + 0.75
+L1 = Line("Fuhh... lega dapat berbuka. Tak sabar nak raya!", 0.7, TIMING["L1"])
+S2 = L1.end + 0.55
 TAP = S2 + 0.35
-L2a = Line("Eh! Pelita solar belum pasang lagi! Raya lagi seminggu ni.", S2 + 0.5)
-L2b = Line("Kalau tak pasang pelita, tak meriah la Ramadan tahun ni!", L2a.end + 0.35)
+L2a = Line("Eh! Pelita solar belum pasang lagi! Raya lagi seminggu ni.", S2 + 0.5, TIMING["L2a"])
+L2b = Line("Kalau tak pasang pelita, tak meriah la Ramadan tahun ni!", L2a.end + 0.35, TIMING["L2b"])
 S3 = L2b.end + 0.45
-L3 = Line("Nasib baik aku dah ada pelita solar ni!", S3 + 1.75)
+L3 = Line("Nasib baik aku dah ada pelita solar ni!", S3 + 1.75, TIMING["L3"])
 S4 = L3.end + 0.7
 S5 = S4 + 5.2
 S6 = S5 + 5.4
-L6a = Line("Korang kena dapatkan pelita ni! Kalis air, cas guna tenaga solar.", S6 + 0.4)
-L6b = Line("Tak perlu susah-susah! Cahaya dia pun terang tau!", L6a.end + 0.35)
-L6c = Line("Dapatkan sekarang di beg kuning!", L6b.end + 0.35)
+L6a = Line("Korang kena dapatkan pelita ni! Kalis air, cas guna tenaga solar.", S6 + 0.4, TIMING["L6a"])
+L6b = Line("Tak perlu susah-susah! Cahaya dia pun terang tau!", L6a.end + 0.35, TIMING["L6b"])
+L6c = Line("Dapatkan sekarang di beg kuning!", L6b.end + 0.35, TIMING["L6c"])
 S7 = L6c.end + 0.5
 END = S7 + 3.6
 LINES = [L1, L2a, L2b, L3, L6a, L6b, L6c]
@@ -1621,16 +1674,19 @@ def frame(T):
 # ======================================================================= audio
 def build_audio(total):
     n = int(total * SR) + SR
-    mix = np.zeros(n)
-    tt = np.arange(n) / SR
+    mus, sfx, voice = np.zeros(n), np.zeros(n), np.zeros(n)
     rnd = np.random.default_rng(4)
 
-    def add(sig, t0, gain=1.0):
+    def add(sig, t0, gain=1.0, dst=None):
+        dst = sfx if dst is None else dst
         i = int(t0 * SR)
         if i >= n:
             return
         j = min(n, i + len(sig))
-        mix[i:j] += sig[: j - i] * gain
+        dst[i:j] += sig[: j - i] * gain
+
+    def addm(sig, t0, gain=1.0):
+        add(sig, t0, gain, mus)
 
     def env(d, a=0.005, r=None):
         m = int(d * SR)
@@ -1667,8 +1723,8 @@ def build_audio(total):
         if t0 > END - 0.5:
             break
         for m in ch:  # soft pad
-            add(tone(nf(m), 4 * beat, (1, 0.15)) * env(4 * beat, 0.4, 2.0) * 0.022 * intensity, t0)
-        add(tone(nf(ch[0] - 12), 4 * beat, (1, 0.4)) * env(4 * beat, 0.02, 1.2) * 0.05 * intensity, t0)
+            addm(tone(nf(m), 4 * beat, (1, 0.15)) * env(4 * beat, 0.4, 2.0) * 0.022 * intensity, t0)
+        addm(tone(nf(ch[0] - 12), 4 * beat, (1, 0.4)) * env(4 * beat, 0.02, 1.2) * 0.05 * intensity, t0)
         for k in range(8):  # pluck melody (original)
             if t0 + k * beat / 2 > END - 1:
                 break
@@ -1677,18 +1733,18 @@ def build_audio(total):
                 continue
             if m not in pl_cache:
                 pl_cache[m] = pluck(nf(m))
-            add(pl_cache[m] * 0.10 * intensity, t0 + k * beat / 2)
+            addm(pl_cache[m] * 0.10 * intensity, t0 + k * beat / 2)
         if t0 >= S4 - 0.1:  # kompang-style percussion from scene 4
             for k in range(4):
                 tb = t0 + k * beat
                 if k in (0, 2):
                     d = tone(85, 0.25, (1,)) * env(0.25, 0.002, 0.08)
-                    add(d * 0.35, tb)
+                    addm(d * 0.35, tb)
                 slap = rnd.uniform(-1, 1, int(0.08 * SR)) * env(0.08, 0.001, 0.02)
                 slap = np.convolve(slap, np.ones(3) / 3, "same")
-                add(slap * 0.12, tb + beat / 2)
+                addm(slap * 0.12, tb + beat / 2)
                 if k == 3:
-                    add(slap * 0.08, tb + beat * 0.75)
+                    addm(slap * 0.08, tb + beat * 0.75)
     # SFX
     ding = (tone(1568, 1.0, (1, 0.5, 0.2)) + tone(2350, 1.0, (0.4,))) * env(1.0, 0.002, 0.25)
     add(ding * 0.25, TAP)
@@ -1720,13 +1776,40 @@ def build_audio(total):
         add(c * env(0.12, 0.005, 0.1) * 0.015, t0)
     for k, m in enumerate((67, 71, 74, 79)):  # end sting
         add(tone(nf(m), 2.0, (1, 0.3)) * env(2.0, 0.005, 0.8) * 0.06, S7 + 0.05 + k * 0.05)
+    # voice: each line's chunk of the recording placed at its spot in the video
+    for ln in LINES:
+        if not ln.voiced:
+            continue
+        c0, c1 = max(0.0, ln.v0 - 0.06), min(len(VOICE) / SR, ln.vend + 0.12)
+        seg = VOICE[int(c0 * SR):int(c1 * SR)].copy()
+        f = int(0.01 * SR)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        i = int((ln.start - (ln.v0 - c0)) * SR)
+        voice[i:i + len(seg)] += seg[: max(0, min(len(seg), n - i))]
+    # duck the music under the voice (fast attack, slow release)
+    k = int(0.02 * SR)
+    blocks = np.abs(voice[: n // k * k]).reshape(-1, k).max(1)
+    tgt = np.clip(blocks / (blocks.max() + 1e-9) * 5, 0, 1)
+    d = np.zeros_like(tgt)
+    for i in range(len(tgt)):
+        prev = d[i - 1] if i else 0.0
+        d[i] = tgt[i] if tgt[i] > prev else prev * 0.93
+    duck = np.repeat(d, k)
+    duck = np.concatenate([duck, np.zeros(n - len(duck))])
+
+    def norm(x, peak):
+        m = np.abs(x).max()
+        return x / m * peak if m > 0 else x
+
+    mix = norm(mus, 0.34) * (1 - 0.6 * duck) + norm(sfx, 0.45) + norm(voice, 0.9)
+    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     # fade out
     fo_ = int(1.0 * SR)
     e_i = int(total * SR)
     mix[e_i - fo_:e_i] *= np.linspace(1, 0, fo_)
-    mix[e_i:] = 0
     mix = mix[:e_i]
-    mix /= max(1e-6, np.abs(mix).max()) / 0.8
+    mix /= max(1e-6, np.abs(mix).max()) / 0.92
     return mix
 
 
