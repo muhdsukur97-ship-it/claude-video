@@ -1,0 +1,23 @@
+{
+  "name": "claude-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ride edit: Whisper transcription, auto-cut planning, word-by-word captions and motion graphics with Remotion",
+  "scripts": {
+    "fetch": "bash scripts/fetch_source.sh",
+    "transcribe": "python3 scripts/transcribe.py public/source.mp4 data/transcript.raw.json",
+    "plan": "python3 scripts/plan_edit.py",
+    "studio": "remotion studio",
+    "render": "REMOTION_CHROME=${REMOTION_CHROME:-} remotion render src/index.ts Ride out/ride.mp4 --codec=h264 --crf=18 --audio-bitrate=192k"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.8.3"
+  }
+}

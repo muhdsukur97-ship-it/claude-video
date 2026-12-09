@@ -1,0 +1,7 @@
+{
+  "_note": "Manual fixes to Whisper's lyric transcription (Penang Malay). Each entry swaps a run of words in one segment; the run's time span is shared out across the new words.",
+  "fixes": [
+    { "segment": 3, "from": ["Combi"], "to": ["Kami"], "why": "Whisper heard 'Cumbia'/'Combi' for 'Kami' (we)" },
+    { "segment": 3, "from": ["mani", "duduk", "-duduk."], "to": ["mami", "Jelutong."], "why": "Uncertain: small model heard 'dujutong', large-v3 'duduk-duduk'; 'Jelutong' rhymes with 'pelancong' and fits the Penang place names" }
+  ]
+}
