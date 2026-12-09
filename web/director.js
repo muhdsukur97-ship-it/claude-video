@@ -418,7 +418,7 @@ export class Director {
       const explain = { spineX: 0.03, headX: -0.08, neckY: 0.1, armL: { fwd: 0.6, out: 0.35, elbow: 1.2, curl: 0.2, wristZ: -0.3 }, armR: { fwd: 0.7, out: 0.3, elbow: 1.3, curl: 0.25, wristZ: -0.4 } };
       const remember = { spineX: 0.0, headX: -0.2, neckY: 0.2, armL: { fwd: 0.4, out: 0.2, elbow: 1.9, curl: 0.6 }, armR: { fwd: 0.95, out: 0.05, elbow: 2.2, curl: 0.5, index: 0.2 } };
       const point = { spineX: 0.05, neckY: -0.55, headY: -0.3, spineY: -0.25, armL: { fwd: 0.1, out: 0.12, elbow: 0.3 }, armR: { fwd: 1.55, out: 1.05, elbow: 0.05, curl: 1.0, index: 0.0, thumb: 0.7 } };
-      p = poseTrack(t, [[17.6, stop], [17.75, stop], [17.95, idea, backOut], [19.1, idea], [19.5, explain], [21.0, remember], [22.6, remember], [23.0, explain], [23.8, explain], [24.2, point], [25.6, point]]);
+      p = poseTrack(t, [[17.6, stop], [17.75, stop], [17.95, idea, backOut], [19.1, idea], [19.5, explain], [21.0, remember], [22.6, remember], [22.75, explain], [23.25, point], [25.6, point]]);
       if (t > 19.5 && t < 21.0) p = addPose(p, { armR: { elbow: Math.sin(t * 5) * 0.15 }, armL: { elbow: Math.sin(t * 5 + 1) * 0.12 } });
       p = addPose(p, this.talkHead(t, 0.8));
       o.pose(p);
@@ -434,7 +434,7 @@ export class Director {
     const happyTalk = { smile: 0.7, lid: 0.0, browUp: 0.6, gazeX: 0.05 };
     const rememberF = { smile: 0.5, lid: 0.25, browUp: 0.4, browL: 0.5, gazeX: 0.5, gazeY: 0.5 };
     const eager = { smile: 0.95, lid: -0.2, browUp: 0.9, gazeX: -0.7 };
-    this.face(t, poseTrack(t, [[17.6, { frown: 0.6, browIn: 0.5, lid: 0.4, gazeY: -0.3 }], [17.8, { frown: 0.3, lid: 0.0, browUp: 0.5 }], [17.95, ideaFace, backOut], [19.0, ideaFace], [19.4, happyTalk], [20.8, rememberF], [22.6, rememberF], [23.0, happyTalk], [24.0, eager], [27.2, eager]]));
+    this.face(t, poseTrack(t, [[17.6, { frown: 0.6, browIn: 0.5, lid: 0.4, gazeY: -0.3 }], [17.8, { frown: 0.3, lid: 0.0, browUp: 0.5 }], [17.95, ideaFace, backOut], [19.0, ideaFace], [19.4, happyTalk], [20.8, rememberF], [22.6, rememberF], [22.7, happyTalk], [23.3, eager], [27.2, eager]]));
     // idea bulb
     const bu = prog(t, 17.95, 18.35);
     if (t > 17.95 && t < 21.4) {
@@ -451,7 +451,7 @@ export class Director {
     if (t < 21.2) {
       this.camKeys(t, [[17.6, 0.3, 1.55, 4.1, 0.85, 1.55, 2.5, 34], [18.1, 0.35, 1.6, 3.95, 0.88, 1.68, 2.5, 33], [21.2, 0.42, 1.62, 3.75, 0.88, 1.66, 2.5, 30]], 0.004);
     } else if (t < 25.9) { // reverse over-the-shoulder towards the car when pointing
-      this.camKeys(t, [[21.2, 0.25, 1.65, 3.65, 0.9, 1.6, 2.5, 32], [23.9, 0.3, 1.62, 3.6, 0.88, 1.6, 2.5, 31], [24.3, 1.6, 1.72, 3.25, -3.0, 1.1, 1.6, 44], [25.9, 1.55, 1.7, 3.2, -3.0, 1.1, 1.6, 44]], 0.005);
+      this.camKeys(t, [[21.2, 0.25, 1.65, 3.65, 0.9, 1.6, 2.5, 32], [23.15, 0.3, 1.62, 3.6, 0.88, 1.6, 2.5, 31], [23.55, 1.6, 1.72, 3.25, -3.0, 1.1, 1.6, 44], [25.9, 1.55, 1.7, 3.2, -3.0, 1.1, 1.6, 44]], 0.005);
     } else {
       const hp = o.root.position.clone();
       this.cam(V(-2.6, 1.5, 4.6), hp.clone().add(V(0, 1.0, 0)), 44, 0.008, t);
@@ -775,7 +775,7 @@ export class Director {
       this.carryDurian.position.set(0.11, -0.06, 0.0);
       S.fallenDurian.visible = false;
       const f = poseTrack(t, [[72.6, { smile: 1.0, lid: 0.0, browUp: 0.8 }], [75.2, { smile: 0.9, lid: 0.05, browUp: 0.9, browL: 0.4 }], [78.4, { smile: 1.0, squint: 0.3, browUp: 0.7 }], [80.4, { smile: 0.95, lid: -0.1, browUp: 1.0 }]]);
-      if (t > 78.4 && t < 80.1) f.browUp += Math.max(0, Math.sin(t * 12)) * 0.4;
+      if (t > 77.5 && t < 78.8) f.browUp += Math.max(0, Math.sin(t * 12)) * 0.4;
       this.face(t, f);
       // wink at the end
       if (t > 81.5) { const w = window01(t, 81.5, 81.95, 0.1); o.face.eyes[1].lidU.rotation.x = lerp(o.face.eyes[1].lidU.rotation.x, 1.5, w); }

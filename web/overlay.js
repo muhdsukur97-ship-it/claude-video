@@ -184,8 +184,9 @@ export function drawOverlay(g, t, W, H, D) {
     g.fillStyle = ORA; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + 40 * s, ay - 26 * s); g.lineTo(ax + 40 * s, ay + 26 * s); g.closePath(); g.fill();
     g.restore();
   }
-  if (t > 78.4 && t < 82.0) { // HARGA MURAH stamp
-    const k = elasticOut(prog(t, 78.4, 78.9)) * (1 - smooth(prog(t, 81.7, 82.0)));
+  const s6b = D.lips.lines.s6b, tStamp = s6b ? s6b.start + s6b.segs[2][0] : 78.4;
+  if (t > tStamp && t < 82.0) { // HARGA MURAH stamp
+    const k = elasticOut(prog(t, tStamp, tStamp + 0.5)) * (1 - smooth(prog(t, 81.7, 82.0)));
     g.save(); g.translate(W * 0.8, H * 0.075); g.rotate(-0.1); g.scale(k * 0.8, k * 0.8);
     g.fillStyle = '#E3262B'; rr(g, -230 * s, -85 * s, 460 * s, 170 * s, 24 * s); g.fill(); g.lineWidth = 8 * s; g.strokeStyle = '#fff'; g.stroke();
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `${Math.round(54 * s)}px Anton`; g.fillText('HARGA', 0, -12 * s);
