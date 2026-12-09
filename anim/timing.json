@@ -1,17 +1,80 @@
 {
-  "_note": "Shared by main.js (scene cuts, overlays, subtitles) and audio/build_audio.py (voiceover placement). Scene local animations are time-scaled from their designed length d0 to e - s.",
-  "scenes": [
-    {"name": "s1",  "s": 0.0,  "e": 5.9,  "d0": 4.0},
-    {"name": "s2a", "s": 5.9,  "e": 8.4,  "d0": 2.3},
-    {"name": "s2b", "s": 8.4,  "e": 9.9,  "d0": 1.7},
-    {"name": "s3a", "s": 9.9,  "e": 11.9, "d0": 2.3},
-    {"name": "s3b", "s": 11.9, "e": 13.9, "d0": 2.3},
-    {"name": "s3c", "s": 13.9, "e": 15.5, "d0": 2.4},
-    {"name": "s4a", "s": 15.5, "e": 18.3, "d0": 3.2},
-    {"name": "s4b", "s": 18.3, "e": 19.9, "d0": 2.1},
-    {"name": "s4c", "s": 19.9, "e": 20.5, "d0": 0.7},
-    {"name": "s5",  "s": 20.5, "e": 27.4, "d0": 7.0},
-    {"name": "s6",  "s": 27.4, "e": 30.01, "d0": 2.6}
-  ],
-  "vo_start": [0.15, 6.15, 9.95, 15.55, 20.45, 27.45]
+ "_note": "Shared by main.js (scene cuts, overlays, subtitles) and audio/build_audio.py (voiceover placement). Scene local animations are time-scaled from their designed length d0 to e - s.",
+ "duration": 35.0,
+ "scenes": [
+  {
+   "name": "s1",
+   "s": 0,
+   "e": 7.4,
+   "d0": 4.0
+  },
+  {
+   "name": "s2a",
+   "s": 7.4,
+   "e": 10.9,
+   "d0": 2.3
+  },
+  {
+   "name": "s2b",
+   "s": 10.9,
+   "e": 13.2,
+   "d0": 1.7
+  },
+  {
+   "name": "s3a",
+   "s": 13.2,
+   "e": 15.2,
+   "d0": 2.3
+  },
+  {
+   "name": "s3b",
+   "s": 15.2,
+   "e": 17.2,
+   "d0": 2.3
+  },
+  {
+   "name": "s3c",
+   "s": 17.2,
+   "e": 19.5,
+   "d0": 2.4
+  },
+  {
+   "name": "s4a",
+   "s": 19.5,
+   "e": 21.7,
+   "d0": 3.2
+  },
+  {
+   "name": "s4b",
+   "s": 21.7,
+   "e": 23.2,
+   "d0": 2.1
+  },
+  {
+   "name": "s4c",
+   "s": 23.2,
+   "e": 25.2,
+   "d0": 0.7
+  },
+  {
+   "name": "s5",
+   "s": 25.2,
+   "e": 31.7,
+   "d0": 7.0
+  },
+  {
+   "name": "s6",
+   "s": 31.7,
+   "e": 35.01,
+   "d0": 2.6
+  }
+ ],
+ "vo_start": [
+  0.15,
+  7.55,
+  13.34,
+  19.66,
+  25.32,
+  31.81
+ ]
 }

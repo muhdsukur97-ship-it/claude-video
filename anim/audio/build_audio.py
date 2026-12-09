@@ -2,8 +2,9 @@
 
     python3 anim/audio/build_audio.py           -> out/audio_mix.wav
 
-Voice lines (vo0..vo5.wav) were made with tts.py (Microsoft Edge neural voice ms-MY-YasminNeural) and are
-kept in this folder, so rebuilding needs no network. Their start times come from anim/timing.json.
+Voice lines (vo0..vo5.wav) are cut from aisyah_full.mp3 (ElevenLabs voice "Aisyah - Village Aunty", supplied
+by the user) at the pauses between sentences, with silence trimmed. Their start times come from anim/timing.json.
+(tts.py is the earlier Edge TTS fallback.)
 The music is synthesised here (no samples): ~100 BPM, Fmaj7-Em7-Dm7-Cmaj7, electric piano + pad + bass,
 light drums that come in when Hana finds the box, ducked under the voice.
 """
@@ -17,13 +18,13 @@ import numpy as np
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 SR = 44100
-DUR = 30.0
-N = int(SR * DUR)
 BPM = 100
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 rng = np.random.default_rng(5)
 timing = json.loads((HERE.parent / "timing.json").read_text())
+DUR = float(timing["duration"])
+N = int(SR * DUR)
 SC = {c["name"]: c for c in timing["scenes"]}
 DROP = SC["s2a"]["s"]          # drums enter when she discovers the box
 CTA = SC["s6"]["s"]
@@ -153,10 +154,9 @@ def main():
     lines = json.loads((HERE / "vo_lines.json").read_text())
     vo = np.zeros(N)
     for i, st in enumerate(timing["vo_start"]):
-        v = read_wav(HERE / f"vo{i}.wav")
-        v /= np.max(np.abs(v)) + 1e-9
-        add(vo, v, st)
+        add(vo, read_wav(HERE / f"vo{i}.wav"), st)
         assert st + lines[i]["dur"] <= DUR + 0.05, f"line {i} runs past the end"
+    vo /= np.max(np.abs(vo)) + 1e-9
     m = music()
     m /= np.max(np.abs(m)) + 1e-9
     # sidechain-style ducking: music drops ~8 dB while she speaks

@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const ROOT = __dirname, OUT = path.join(ROOT, '..', 'out');
-const FPS = 30, DUR = 30;
+const FPS = 30, DUR = JSON.parse(fs.readFileSync(path.join(__dirname, 'timing.json'), 'utf8')).duration;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 function serve() {
   return new Promise((res) => {

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const W = 1080, H = 1920, DUR = 30;
+const W = 1080, H = 1920;
 
 // ---------------------------------------------------------------- helpers
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -838,6 +838,6 @@ window.renderAt = async (t) => {
   } else fade.style.opacity = 0;
   draw(i, t);
 };
-window.DURATION = DUR;
+window.DURATION = TIMING.duration;
 await document.fonts.ready;
 window.ready = true;
