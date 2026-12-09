@@ -121,7 +121,7 @@ export function buildLamp({ castShadow = true, withLight = true } = {}) {
   let spot = null, glowSprite = null;
   const lightTarget = new THREE.Object3D(); lightTarget.position.set(0, -0.6, 4); body.add(lightTarget);
   if (withLight) {
-    spot = new THREE.SpotLight(0xffffff, 0, 40, THREE.MathUtils.degToRad(62), 0.75, 1.0);
+    spot = new THREE.SpotLight(0xffffff, 0, 40, THREE.MathUtils.degToRad(52), 0.75, 1.0);
     spot.position.set(0, 0.032, D / 2 + 0.03);
     spot.target = lightTarget;
     spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.camera.near = 0.2; spot.shadow.camera.far = 30; spot.shadow.bias = -0.0005; spot.shadow.normalBias = 0.02;

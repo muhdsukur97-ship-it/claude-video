@@ -496,7 +496,7 @@ export class Director {
       // turn round to face the yard and hold the lamp
       const turn = smooth(prog(t, 28.9, 29.5));
       o.root.position.copy(stand);
-      o.root.rotation.y = lerp(Math.PI - 0.15, 0.55, turn);
+      o.root.rotation.y = lerp(Math.PI - 0.15, 0.55, smooth(prog(t, 28.9, 29.3)));
       let base = { spineX: 0.06, headX: 0.12, armL: { fwd: 0.3, out: 0.2, elbow: 1.0 }, armR: { fwd: 0.3, out: 0.2, elbow: 1.0 } };
       if (t > 31.6) base = { spineX: 0.02, headX: 0.0 };
       base = addPose(base, this.talkHead(t, 0.7));
@@ -523,7 +523,7 @@ export class Director {
     if (t < 28.9) { // 3/4 from the rear of the car
       this.camKeys(t, [[27.2, -2.2, 1.6, 5.6, -4.6, 1.0, 2.4, 42], [28.9, -2.6, 1.5, 5.2, -4.6, 1.0, 2.5, 40]], 0.005);
     } else if (t < 30.0) { // closer on hands/lamp as he switches it on
-      this.camKeys(t, [[28.9, -3.6, 1.45, 4.3, -4.45, 1.25, 2.95, 36], [30.0, -3.75, 1.3, 4.15, -4.42, 1.15, 3.1, 30]], 0.004);
+      this.camKeys(t, [[28.9, -3.45, 1.6, 4.75, -4.5, 1.3, 2.95, 40], [30.0, -3.6, 1.5, 4.5, -4.5, 1.25, 3.0, 36]], 0.004);
     } else if (t < 31.0) { // over-shoulder: the yard floods with light
       this.camKeys(t, [[30.0, -5.6, 1.85, 1.75, -1.0, 0.5, 6.5, 50], [31.0, -5.4, 1.95, 1.95, -0.8, 0.6, 6.5, 50]], 0.006);
     } else if (t < 35.3) { // medium on Omar holding the lamp
@@ -742,7 +742,7 @@ export class Director {
       p = walkPose(pos.distanceTo(start) / 1.25 * Math.PI * 2, 1 - smooth(prog(t, 68.2, 68.6)), 0);
       p = merge(p, { spineX: 0.08, headX: 0.15, neckY: Math.sin(t * 1.4) * 0.25 });
       o.pose(p);
-      this.holdLamp('right', { pos: V(-0.3, 1.12, 0.5), tilt: 0.12, ry: 0.15 });
+      this.holdLamp('right', { pos: V(-0.36, 1.15, 0.62), tilt: 0.08, ry: 0.15 });
       this.face(t, { smile: 0.4, lid: 0.0, browUp: 0.5, gazeX: Math.sin(t * 1.4) * 0.5, gazeY: -0.3 });
     } else if (t < 72.6) { // spot, crouch, pick up, hold up
       o.root.position.copy(pickStand); o.root.rotation.y = Math.atan2(durianPos.x - pickStand.x, durianPos.z - pickStand.z);
@@ -788,8 +788,10 @@ export class Director {
     if (t < 68.6) {
       const hp = o.root.position.clone();
       this.cam(hp.clone().add(V(-1.6, 1.55, -1.3)), hp.clone().add(V(0.9, 0.7, 1.4)), 46, 0.008, t);
-    } else if (t < 70.4) { // low reveal of the durian in the beam
-      this.camKeys(t, [[68.6, 1.55, 0.45, 6.55, 2.7, 0.25, 5.75, 40], [70.4, 1.45, 0.6, 6.7, 2.55, 0.6, 5.4, 44]], 0.004);
+    } else if (t < 69.1) { // low reveal of the durian in the beam
+      this.camKeys(t, [[68.6, 1.55, 0.45, 6.55, 2.7, 0.25, 5.75, 40], [69.1, 1.6, 0.47, 6.5, 2.7, 0.26, 5.75, 39]], 0.004);
+    } else if (t < 70.4) { // side view: he crouches and grabs it
+      this.camKeys(t, [[69.1, 4.05, 0.75, 5.35, 2.55, 0.55, 5.45, 44], [70.4, 3.95, 0.9, 5.3, 2.5, 0.85, 5.35, 46]], 0.004);
     } else if (t < 72.6) { // hero low angle holding durian
       const hp = o.root.position.clone();
       const h = o.root.rotation.y, fw = V(Math.sin(h), 0, Math.cos(h)), lf = V(Math.cos(h), 0, -Math.sin(h));

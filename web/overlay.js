@@ -186,15 +186,15 @@ export function drawOverlay(g, t, W, H, D) {
   }
   if (t > 78.4 && t < 82.0) { // HARGA MURAH stamp
     const k = elasticOut(prog(t, 78.4, 78.9)) * (1 - smooth(prog(t, 81.7, 82.0)));
-    g.save(); g.translate(W * 0.76, H * 0.16); g.rotate(-0.12); g.scale(k, k);
+    g.save(); g.translate(W * 0.8, H * 0.075); g.rotate(-0.1); g.scale(k * 0.8, k * 0.8);
     g.fillStyle = '#E3262B'; rr(g, -230 * s, -85 * s, 460 * s, 170 * s, 24 * s); g.fill(); g.lineWidth = 8 * s; g.strokeStyle = '#fff'; g.stroke();
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `${Math.round(54 * s)}px Anton`; g.fillText('HARGA', 0, -12 * s);
     g.fillStyle = YEL; g.font = `${Math.round(78 * s)}px Anton`; g.fillText('MURAH!', 0, 66 * s);
     g.restore();
   }
-  if (t > 80.4 && t < 82.0) {
+  if (false) {
     const k = backOut(prog(t, 80.4, 80.7)) * (1 - smooth(prog(t, 81.75, 82.0)));
-    g.save(); g.translate(W / 2, H * 0.29); g.scale(k, k); g.textAlign = 'center';
+    g.save(); g.translate(W / 2, H * 0.61); g.scale(k, k); g.textAlign = 'center';
     g.font = `${Math.round(70 * s)}px Anton`; g.lineWidth = 12 * s; g.strokeStyle = '#111'; g.lineJoin = 'round';
     g.strokeText('JANGAN LEPASKAN PELUANG!', 0, 0); g.fillStyle = YEL; g.fillText('JANGAN LEPASKAN PELUANG!', 0, 0);
     g.restore();
