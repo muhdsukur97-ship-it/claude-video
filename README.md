@@ -67,6 +67,23 @@ Remotion composition `TalbinahAd` (`TalbinahAdSafeZones` shows the safe-area ove
 - **Voiceover:** `python3 talbinah/voiceover.py` (Google TTS, Malay), generated phrase by phrase so the pauses are short, then sped up at most 1.3×. `python3 talbinah/vo_timing.py` adds Whisper word timestamps, which drive when the ingredients, chips, badge and CTA appear.
 - **Music and SFX:** `python3 talbinah/music.py 30` synthesizes an original ukulele/marimba bed plus pop, sparkle, whoosh and ding effects, so there are no licensing issues. The music ducks under the voiceover.
 
+### Casual "mum chatting with a friend" voiceover (ElevenLabs)
+`talbinah/voiceover_elevenlabs.py` has the casual script, with small pauses and delivery tags for `eleven_v3`:
+> Weh... anak kau pun susah nak minum susu eh? Samalah anak aku dulu. Haa... cuba yang ni!
+> Ni Susu Kambing Talbinah tau. Dia campur susu kambing, barli, kurma ajwa... dengan madu! Halal, lemak trans zero, gula putih pun tak tambah langsung.
+> Satu rumah boleh minum tau. Dari ayah, mak... sampailah budak-budak. Semua suka!
+> Lagi best, beli lima box, RM150 je! Jimat RM100 tau. Cepat, tekan troli kuning tu sekarang!
+
+Needs an ElevenLabs key as a cloud-environment Network secret (host `api.elevenlabs.io`, header `xi-api-key`)
+or `ELEVENLABS_API_KEY`. Then:
+```
+python3 talbinah/voiceover_elevenlabs.py --list-voices            # pick a female Malay voice
+python3 talbinah/voiceover_elevenlabs.py --add <owner_id> <voice_id>
+python3 talbinah/voiceover_elevenlabs.py --voice-id <voice_id>    # no speed-up: natural pace
+python3 talbinah/vo_timing.py                                     # re-sync visuals to the new words
+npx remotion render src/index.ts TalbinahAd out/talbinah.mp4 --codec=h264 --crf=18 --browser-executable=$REMOTION_CHROME
+```
+
 ### Timing note
 The storyboard is 25 s (5/8/6/6). The TTS read of scene 2's line needs about 9.3 s even at 1.3×, so scene 2 runs 10 s and scene 4 holds about 7 s for the CTA. Scene lengths are computed from the voiceover (`src/talbinah/timeline.ts`). Drop in a real recorded voiceover with the same file names and the scenes shrink back toward the storyboard timing.
 

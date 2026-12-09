@@ -4,7 +4,7 @@ export const FPS = 30;
 export const VO_DELAY = 0.3; // seconds into a scene before its line starts
 export const OVERLAP = 12; // frames of iris transition between scenes
 
-type VoLine = { text: string; duration: number; words: { text: string; start: number; end: number }[] };
+type VoLine = { text: string; duration: number; words?: { text: string; start: number; end: number }[] };
 export const VO = vo as Record<string, VoLine>;
 
 // Storyboard lengths (5 / 8 / 6 / 6 s). A scene stretches if its voiceover needs more room.
@@ -24,9 +24,14 @@ export const SCENES = (() => {
 export const TOTAL_FRAMES = SCENES.reduce((a, s) => a + s.frames, 0);
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-/** Frame (relative to the scene start) where the nth voiceover word starting with `prefix` is spoken. */
-export const wordFrame = (scene: string, prefix: string, nth = 0, fallbackSec = 0): number => {
-  const hits = VO[scene].words.filter((w) => norm(w.text).startsWith(norm(prefix)));
-  const w = hits[nth];
+/**
+ * Frame (relative to the scene start) where the nth voiceover word starting with `prefix` is spoken.
+ * `prefix` may list alternatives (formal and casual scripts word things differently); the first found wins.
+ */
+export const wordFrame = (scene: string, prefix: string | string[], nth = 0, fallbackSec = 0): number => {
+  const words = VO[scene].words ?? [];
+  const w = (Array.isArray(prefix) ? prefix : [prefix])
+    .map((p) => words.filter((x) => norm(x.text).startsWith(norm(p)))[nth])
+    .find(Boolean);
   return Math.round(((w ? w.start : fallbackSec) + VO_DELAY) * FPS);
 };

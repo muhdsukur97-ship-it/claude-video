@@ -65,8 +65,8 @@ export const Scene2: React.FC = () => {
       ]} />
       <div style={{ position: "absolute", left: SAFE_BOX.x, bottom: SAFE.bottom + 10, display: "flex", flexDirection: "column", gap: 14 }}>
         <Chip text="Halal" at={wordFrame("s2", "halal", 0, 5.2)} f={f} />
-        <Chip text="0% Lemak Trans" at={wordFrame("s2", "kosong", 0, 5.9)} f={f} />
-        <Chip text="Tiada Tambahan Gula Putih" at={wordFrame("s2", "tiada", 0, 7.6)} f={f} />
+        <Chip text="0% Lemak Trans" at={wordFrame("s2", ["kosong", "lemak"], 0, 5.9)} f={f} />
+        <Chip text="Tiada Tambahan Gula Putih" at={wordFrame("s2", ["tiada", "gula"], 0, 7.6)} f={f} />
       </div>
     </AbsoluteFill>
   );
