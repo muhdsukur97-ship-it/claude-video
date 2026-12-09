@@ -10,6 +10,7 @@ const SKIN = 0x9a6343;
 function mats() {
   return {
     skin: new THREE.MeshPhysicalMaterial({ color: SKIN, roughness: 0.58, sheen: 0.5, sheenColor: new THREE.Color(0.9, 0.45, 0.35), sheenRoughness: 0.6, clearcoat: 0.08 }),
+    ear: new THREE.MeshStandardMaterial({ color: 0xa36a48, roughness: 0.6, emissive: 0x2a1208, emissiveIntensity: 0.6 }),
     skinDark: new THREE.MeshStandardMaterial({ color: 0x8a5638, roughness: 0.65 }),
     shirt: new THREE.MeshStandardMaterial({ color: 0x1c2c58, roughness: 0.92 }),
     shirtTrim: new THREE.MeshStandardMaterial({ color: 0x16234a, roughness: 0.95 }),
@@ -114,7 +115,7 @@ function buildHair(M) {
   cap.computeVertexNormals();
   geos.push(cap);
   for (const s of [-1, 1]) { // sideburns
-    const sb = new THREE.SphereGeometry(1, 10, 8); sb.scale(0.008, 0.03, 0.016); sb.translate(s * 0.116, -0.005, 0.04); geos.push(sb);
+    void s; // (no sideburns: they read as dark marks at this scale)
   }
   // short tousled clumps lying along the scalp, a few lifted (slightly messy)
   const up = new THREE.Vector3(0, 1, 0);
@@ -212,9 +213,9 @@ function buildFace(head, M, skull) {
   }
   for (const s of [-1, 1]) {
     const nos = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 8, 6), M.pupil); nos.position.set(s * 0.0095, -0.034, surf(s * 0.0095, -0.034) - 0.003); nos.scale.set(1.4, 0.6, 1); head.add(nos);
-    const ear = new THREE.Group(); ear.position.set(s * 0.116, 0.002, -0.008); ear.rotation.y = s * 0.35; head.add(ear);
-    const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 12), M.skin); e1.scale.set(0.28, 1, 0.62); ear.add(e1);
-    const e2 = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0045, 8, 16, 4.2), M.skin); e2.rotation.set(0, s * Math.PI / 2, 1.2); e2.position.set(s * 0.008, 0.002, 0.0); e2.scale.set(1, 1.35, 1); ear.add(e2);
+    const ear = new THREE.Group(); ear.position.set(s * 0.116, 0.002, -0.008); ear.rotation.y = s * 0.75; head.add(ear);
+    const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.034, 20, 14), M.ear); e1.scale.set(0.42, 1, 0.62); ear.add(e1);
+    const e2 = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0045, 8, 16, 4.2), M.ear); e2.rotation.set(0, s * Math.PI / 2, 1.2); e2.position.set(s * 0.008, 0.002, 0.0); e2.scale.set(1, 1.35, 1); ear.add(e2);
   }
   face.cheekL = new THREE.Object3D(); face.cheekR = new THREE.Object3D();
   const mouth = new THREE.Group(); mouth.position.set(0, -0.07, surf(0, -0.07) - 0.002); head.add(mouth);
