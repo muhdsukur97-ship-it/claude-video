@@ -1,0 +1,16 @@
+{
+  "name": "Shahrul - Resonant Documentary Narrator",
+  "provider": "ElevenLabs",
+  "voice_id": "NpVSXJvYSdIbjOaMbShj",
+  "voice_url": "https://elevenlabs.io/voices/NpVSXJvYSdIbjOaMbShj",
+  "type": "Professional Voice Clone (pvc) from the ElevenLabs Voice Library",
+  "settings_used": {
+    "note": "read from the downloaded file name '..._pvc_s50_sim75_v4.mp3'",
+    "stability": 0.50,
+    "similarity_boost": 0.75,
+    "model_tag_in_filename": "v4"
+  },
+  "language": "Bahasa Melayu (Malaysia)",
+  "used_in": ["Omar Mencari Durian Tengah Malam (2026-12-09)"],
+  "licence_note": "Check that your ElevenLabs plan allows commercial use of this Voice Library voice before publishing ads."
+}

@@ -1,0 +1,217 @@
+{
+ "s1": {
+  "dur": 4.65,
+  "segs": [
+   [
+    0.075,
+    0.296
+   ],
+   [
+    0.819,
+    2.63
+   ],
+   [
+    3.126,
+    4.56
+   ]
+  ],
+  "subs": [
+   "Eh!",
+   "Macam bunyi durian jatuh je tadi.",
+   "Rezeki malam ni!"
+  ]
+ },
+ "s2": {
+  "dur": 5.21,
+  "segs": [
+   [
+    0.073,
+    1.556
+   ],
+   [
+    1.988,
+    3.306
+   ],
+   [
+    3.811,
+    5.129
+   ]
+  ],
+  "subs": [
+   "Alamak, gelapnya!",
+   "Mana aku letak lampu ni?",
+   "Macam mana nak cari durian?"
+  ]
+ },
+ "s3": {
+  "dur": 6.31,
+  "segs": [
+   [
+    0.075,
+    0.65
+   ],
+   [
+    1.103,
+    4.098
+   ],
+   [
+    4.458,
+    6.232
+   ]
+  ],
+  "subs": [
+   "Eh, jap!",
+   "Hari tu aku ada pinjam lampu LED dekat Azman.",
+   "Lampu tu ada dalam kereta!"
+  ]
+ },
+ "s4": {
+  "dur": 8.55,
+  "segs": [
+   [
+    0.081,
+    0.431
+   ],
+   [
+    0.431,
+    2.363
+   ],
+   [
+    2.673,
+    3.663
+   ],
+   [
+    4.003,
+    8.469
+   ]
+  ],
+  "subs": [
+   "Haa!",
+   "Nasib baik ada lampu ni.",
+   "Terang betul!",
+   "Bukan tu je, lampu ni boleh tahan 12 hingga 14 jam tau!"
+  ]
+ },
+ "s5a": {
+  "dur": 5.47,
+  "segs": [
+   [
+    0.081,
+    1.541
+   ],
+   [
+    1.768,
+    3.178
+   ],
+   [
+    3.283,
+    5.393
+   ]
+  ],
+  "subs": [
+   "Nak charge pun senang!",
+   "Boleh guna tenaga solar",
+   "ataupun charge guna kabel Type-C."
+  ]
+ },
+ "s5b": {
+  "dur": 4.57,
+  "segs": [
+   [
+    0.07,
+    3.242
+   ],
+   [
+    3.41,
+    4.496
+   ]
+  ],
+  "subs": [
+   "Bateri pula 4800mAh,",
+   "memang besar!"
+  ]
+ },
+ "s5c": {
+  "dur": 5.21,
+  "segs": [
+   [
+    0.073,
+    3.26
+   ],
+   [
+    3.544,
+    5.132
+   ]
+  ],
+  "subs": [
+   "Paling best, lampu ni boleh jadikan power bank tau!",
+   "Bukan sekadar lampu biasa!"
+  ]
+ },
+ "s5d": {
+  "dur": 6.94,
+  "segs": [
+   [
+    0.078,
+    2.627
+   ],
+   [
+    2.868,
+    4.229
+   ],
+   [
+    4.508,
+    6.87
+   ]
+  ],
+  "subs": [
+   "Ada 4 mod, 3 warna cahaya,",
+   "paparan bateri digital,",
+   "kalis air IP65 lagi!"
+  ]
+ },
+ "s6a": {
+  "dur": 3.43,
+  "segs": [
+   [
+    0.078,
+    0.463
+   ],
+   [
+    0.463,
+    3.349
+   ]
+  ],
+  "subs": [
+   "Haa,",
+   "akhirnya jumpa pun durian aku!"
+  ]
+ },
+ "s6b": {
+  "dur": 7.17,
+  "segs": [
+   [
+    0.073,
+    1.625
+   ],
+   [
+    1.721,
+    3.901
+   ],
+   [
+    4.22,
+    5.486
+   ],
+   [
+    5.773,
+    7.085
+   ]
+  ],
+  "subs": [
+   "Korang yang nak lampu macam ni,",
+   "boleh dapatkan dekat beg kuning sekarang!",
+   "Harga tengah murah tu!",
+   "Jangan lepaskan peluang!"
+  ]
+ }
+}

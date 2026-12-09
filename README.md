@@ -17,6 +17,8 @@ Hasil akhir: `build/omar_durian.mp4` (1080×1920, 30 fps, ~85 s, H.264 + AAC). F
 | `web/timeline.json` | Masa scene, dialog, kesan bunyi dan muzik |
 | `tools/lines.json` | Skrip dialog (teks sari kata + ejaan sebutan untuk TTS) |
 | `tools/gen_tts.py` | Suara Omar (Meta MMS-TTS `facebook/mms-tts-zlm`, Bahasa Melayu) |
+| `tools/import_vo.py` | Import suara luar (ElevenLabs): potong setiap baris dialog secara automatik |
+| `voices/shahrul/` | Suara Shahrul (ElevenLabs) yang disimpan untuk cerita lain — lihat README di dalamnya |
 | `tools/gen_audio.py` | Kesan bunyi, ambien cengkerik, muzik, campuran, data lip-sync |
 | `tools/render.mjs` | Render frame demi frame melalui Playwright/Chromium → ffmpeg |
 | `tools/render_parallel.sh` | Render selari + gabung audio |
@@ -26,7 +28,8 @@ Hasil akhir: `build/omar_durian.mp4` (1080×1920, 30 fps, ~85 s, H.264 + AAC). F
 ```bash
 npm install                        # three, fon
 pip install torch transformers soundfile scipy
-python3 tools/gen_tts.py           # suara
+python3 tools/gen_tts.py           # suara MMS, ATAU suara Shahrul:
+# python3 tools/import_vo.py voices/shahrul/takes/omar_durian_full_take.mp3 --ranges
 python3 tools/gen_audio.py         # audio + lipsync.json
 tools/render_parallel.sh 1 3 build/omar_durian.mp4
 ```
