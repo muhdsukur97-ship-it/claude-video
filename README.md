@@ -67,12 +67,15 @@ Remotion composition `TalbinahAd` (`TalbinahAdSafeZones` shows the safe-area ove
 - **Voiceover:** `python3 talbinah/voiceover.py` (Google TTS, Malay), generated phrase by phrase so the pauses are short, then sped up at most 1.3×. `python3 talbinah/vo_timing.py` adds Whisper word timestamps, which drive when the ingredients, chips, badge and CTA appear.
 - **Music and SFX:** `python3 talbinah/music.py 30` synthesizes an original ukulele/marimba bed plus pop, sparkle, whoosh and ding effects, so there are no licensing issues. The music ducks under the voiceover.
 
-### Casual "mum chatting with a friend" voiceover (ElevenLabs)
-`talbinah/voiceover_elevenlabs.py` has the casual script, with small pauses and delivery tags for `eleven_v3`:
-> Weh... anak kau pun susah nak minum susu eh? Samalah anak aku dulu. Haa... cuba yang ni!
-> Ni Susu Kambing Talbinah tau. Dia campur susu kambing, barli, kurma ajwa... dengan madu! Halal, lemak trans zero, gula putih pun tak tambah langsung.
-> Satu rumah boleh minum tau. Dari ayah, mak... sampailah budak-budak. Semua suka!
-> Lagi best, beli lima box, RM150 je! Jimat RM100 tau. Cepat, tekan troli kuning tu sekarang!
+### Casual storyteller voiceover (ElevenLabs)
+`talbinah/voiceover_elevenlabs.py` follows the style of the reference TikTok the client liked: a confident, friendly
+female storyteller in casual KL Malay, short punchy sentences, ~3 words/s, very few pauses, a witty closer,
+compressed to a loud, even level (the reference measured about 210 Hz median pitch, 3.0 words/s, -12 LUFS).
+It matches the style only and does not clone the creator's voice.
+> Anak korang tolak susu? Mak pujuk pun, tetap geleng. Okay. Cuba yang ni.
+> Susu Kambing Talbinah. Susu kambing, barli, kurma ajwa, dengan madu. Satu kotak. Halal, lemak trans zero, gula putih pun takde tambah.
+> Bukan untuk budak je. Ayah minum, mak minum, anak-anak pun. Seisi keluarga, satu kotak.
+> Lima box, RM150 je. Jimat RM100. Tekan troli kuning. Lepas tu, tengok anak minum sampai habis.
 
 Needs an ElevenLabs key as a cloud-environment Network secret (host `api.elevenlabs.io`, header `xi-api-key`)
 or `ELEVENLABS_API_KEY`. Then:
