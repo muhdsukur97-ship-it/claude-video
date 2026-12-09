@@ -1,0 +1,4 @@
+{
+  "_note": "Voice presets for scripts/narrate.py (--voice <name>). Stock ElevenLabs library voices.",
+  "lelaki": { "voice_id": "NpVSXJvYSdIbjOaMbShj", "name": "Jawid Iqbal Anwar", "desc": "Middle-aged male, Malaysian Malay accent, informative/storyteller" }
+}

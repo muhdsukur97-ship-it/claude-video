@@ -88,10 +88,16 @@ if __name__ == "__main__":
     v = sub.add_parser("voices"); v.add_argument("--gender", choices=["male", "female"], default="male")
     v.add_argument("--language", default="ms")
     a = sub.add_parser("add"); a.add_argument("owner"); a.add_argument("voice_id"); a.add_argument("--name", default="Narrator")
-    s = sub.add_parser("speak"); s.add_argument("--script", required=True); s.add_argument("--voice-id", required=True)
+    s = sub.add_parser("speak"); s.add_argument("--script", required=True); s.add_argument("--voice-id"); s.add_argument("--voice", help="preset name from scripts/voices.json, e.g. lelaki")
     s.add_argument("--out", required=True); s.add_argument("--language", default="ms")
     s.add_argument("--model", default="eleven_v3", choices=["eleven_v3", "eleven_multilingual_v2"])
     args = ap.parse_args()
     if args.cmd == "voices": voices(args.gender, args.language)
     elif args.cmd == "add": print(call("POST", f"/v1/voices/add/{args.owner}/{args.voice_id}", {"new_name": args.name}).decode())
-    else: speak(read_script(args.script), args.voice_id, args.out, args.model, args.language)
+    else:
+        vid = args.voice_id
+        if args.voice:
+            presets = json.load(open(os.path.join(os.path.dirname(__file__), "voices.json")))
+            vid = presets[args.voice]["voice_id"]
+        if not vid: raise SystemExit("give --voice-id or --voice")
+        speak(read_script(args.script), vid, args.out, args.model, args.language)
