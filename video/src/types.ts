@@ -77,8 +77,8 @@ export type Scene = {
   bgBrightness?: number;
   /** tunjuk lencana "ILUSTRASI" */
   illustration?: boolean;
-  /** "top" (default) atau "center" */
-  layout?: "top" | "center";
+  /** "top" (default), "middle" (tengah menegak, rata kiri) atau "center" (tengah, teks tengah) */
+  layout?: "top" | "middle" | "center";
   /** jarak masa auto antara blok (saat), default 0.7 */
   stagger?: number;
   /** peralihan masuk scene: cut | zoom | slide | flash | glitch | whip */

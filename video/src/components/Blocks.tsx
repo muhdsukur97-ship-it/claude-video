@@ -2,7 +2,7 @@ import React from "react";
 import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Block, VsSide } from "../types";
 import type { Theme } from "../theme";
-import { W, alpha } from "../theme";
+import { alpha } from "../theme";
 import { useEnter, useRange } from "../anim";
 import { RichText } from "./RichText";
 import { Icon } from "./Icon";
@@ -14,7 +14,6 @@ import { Badges, Battery, Cta, Features, Product, Switcher } from "./ProductBloc
 export type Timed = { block: Block; start: number; children?: Timed[] };
 type BP<T extends Block["type"]> = { b: Extract<Block, { type: T }>; d: number; t: Theme };
 
-const CONTENT_W = (t: Theme) => W - t.padX * 2;
 
 const labelStyle = (t: Theme, size = 20, color = t.muted): React.CSSProperties => ({
   fontFamily: t.body,
@@ -234,7 +233,7 @@ const ImageBlock: React.FC<BP<"image">> = ({ b, d, t }) => {
   const p = useEnter(d, { damping: 13 });
   const o = useRange(d, d + 5);
   const style = b.style ?? "card";
-  const w = (b.width ?? 0.62) * CONTENT_W(t);
+  const w = `${(b.width ?? 0.62) * 100}%`;
   const tilt = b.tilt ?? 0;
   const align = b.align ?? "left";
   const img = (
@@ -244,6 +243,7 @@ const ImageBlock: React.FC<BP<"image">> = ({ b, d, t }) => {
         width: "100%",
         height: b.height ?? "auto",
         objectFit: "cover",
+        objectPosition: "50% 0%",
         display: "block",
       }}
     />

@@ -18,6 +18,7 @@ const SceneView: React.FC<{ scene: Scene; t: Theme; s: Script; frames: number; i
   const flow = timed.filter((x) => !x.block.pos);
   const free = timed.filter((x) => x.block.pos);
   const center = scene.layout === "center";
+  const middle = center || scene.layout === "middle";
   const popSrc = s.sfx?.pop;
   const sfxVol = s.sfx?.volume ?? 0.5;
 
@@ -43,7 +44,7 @@ const SceneView: React.FC<{ scene: Scene; t: Theme; s: Script; frames: number; i
           display: "flex",
           flexDirection: "column",
           gap: 26,
-          justifyContent: center ? "center" : "flex-start",
+          justifyContent: middle ? "center" : "flex-start",
           alignItems: center ? "center" : "stretch",
           textAlign: center ? "center" : "left",
         }}

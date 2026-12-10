@@ -54,8 +54,9 @@ export const Product: React.FC<{
   const enter = useEnter(d, { damping: 12 });
   const o = useRange(d, d + 6);
   const f = frame - d;
-  const contentW = W - t.padX * 2;
-  const w = (b.width ?? 0.9) * contentW;
+  // lebar ikut bekas (lajur penuh atau lajur dalam `row`); px anggaran untuk saiz cahaya
+  const pct = b.width ?? 0.9;
+  const w = pct * (W - t.padX * 2);
 
   // kesan "hidupkan lampu": kelip-kelip kemudian terang
   const onAt = 10;
@@ -87,7 +88,7 @@ export const Product: React.FC<{
     <div
       style={{
         position: "relative",
-        width: w,
+        width: `${pct * 100}%`,
         alignSelf: b.align === "left" ? "flex-start" : b.align === "right" ? "flex-end" : "center",
         opacity: o,
         transform: `translateY(${(1 - enter) * 120 + bob}px) scale(${0.7 + 0.3 * enter}) rotate(${(1 - enter) * -6}deg)`,

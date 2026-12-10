@@ -1,8 +1,19 @@
 {
   "topic": "LAMPU SOLAR FLOODLIGHT",
-  "brand": { "rightLabel": "BEDAH PRODUK", "logo": "img/logo.png", "accent": "#f26a21" },
-  "music": { "src": "music.mp3", "volume": 0.4 },
-  "sfx": { "pop": "sfx/pop.mp3", "whoosh": "sfx/whoosh.mp3", "volume": 0.45 },
+  "brand": {
+    "rightLabel": "BEDAH PRODUK",
+    "logo": "img/logo.png",
+    "accent": "#f26a21"
+  },
+  "music": {
+    "src": "music.mp3",
+    "volume": 0.4
+  },
+  "sfx": {
+    "pop": "sfx/pop.mp3",
+    "whoosh": "sfx/whoosh.mp3",
+    "volume": 0.45
+  },
   "transition": "whip",
   "progressBar": true,
   "scenes": [
@@ -14,8 +25,20 @@
       "bgBlur": 14,
       "particles": true,
       "blocks": [
-        { "type": "tag", "text": "MALAM GELAP GELITA?" },
-        { "type": "headline", "text": ["LAMPU LUAR", "BIL ELEKTRIK", "[NAIK?]"], "size": "xl", "impact": true }
+        {
+          "type": "tag",
+          "text": "MALAM GELAP GELITA?"
+        },
+        {
+          "type": "headline",
+          "text": [
+            "LAMPU LUAR",
+            "BIL ELEKTRIK",
+            "[NAIK?]"
+          ],
+          "size": "xl",
+          "impact": true
+        }
       ]
     },
     {
@@ -25,64 +48,237 @@
       "bg": "img/bg-oren.jpg",
       "particles": true,
       "blocks": [
-        { "type": "headline", "text": ["LAMPU SOLAR", "*FLOODLIGHT*"], "size": "lg" },
-        { "type": "text", "text": "CERAH *•* JIMAT *•* TAHAN LAMA", "size": "md", "color": "white" },
-        { "type": "product", "src": "img/lampu.png", "width": 0.95, "powerOn": true, "rays": true, "panel": { "x": 0.14, "y": 0.09, "w": 0.73, "h": 0.54 }, "impact": true, "mt": 30 }
+        {
+          "type": "headline",
+          "text": [
+            "LAMPU SOLAR",
+            "*FLOODLIGHT*"
+          ],
+          "size": "lg"
+        },
+        {
+          "type": "text",
+          "text": "CERAH *•* JIMAT *•* TAHAN LAMA",
+          "size": "md",
+          "color": "white"
+        },
+        {
+          "type": "product",
+          "src": "img/lampu.png",
+          "width": 0.95,
+          "powerOn": true,
+          "rays": true,
+          "panel": {
+            "x": 0.14,
+            "y": 0.09,
+            "w": 0.73,
+            "h": 0.54
+          },
+          "impact": true,
+          "mt": 30
+        }
       ]
     },
     {
       "note": "KELEBIHAN 1 - LED",
-      "duration": 4.6,
+      "duration": 5,
       "bg": "img/bg-biru.jpg",
       "blocks": [
-        { "type": "fakta", "label": "KELEBIHAN", "number": 1 },
-        { "type": "stat", "icon": "sun", "value": 240, "suffix": " PCS", "label": "LED 2835", "impact": true },
-        { "type": "point", "icon": "bulb", "label": "HASILNYA", "text": "*LEBIH CERAH*", "variant": "card" }
+        {
+          "type": "fakta",
+          "label": "KELEBIHAN",
+          "number": 1
+        },
+        {
+          "type": "stat",
+          "icon": "sun",
+          "value": 240,
+          "suffix": " PCS",
+          "label": "LED 2835",
+          "impact": true
+        },
+        {
+          "type": "point",
+          "icon": "bulb",
+          "label": "HASILNYA",
+          "text": "*LEBIH CERAH*",
+          "variant": "card"
+        },
+        {
+          "type": "product",
+          "src": "img/lampu.png",
+          "width": 0.78,
+          "rays": true,
+          "glow": "#fff4d6",
+          "panel": {
+            "x": 0.14,
+            "y": 0.09,
+            "w": 0.73,
+            "h": 0.54
+          },
+          "mt": 20
+        }
       ]
     },
     {
       "note": "KELEBIHAN 2 - CAS",
-      "duration": 4.8,
+      "duration": 5.6,
       "transition": "zoom",
       "bg": "img/bg-oren.jpg",
       "blocks": [
-        { "type": "fakta", "label": "KELEBIHAN", "number": 2 },
-        { "type": "headline", "text": ["CAS", "*DUA CARA*"], "size": "md" },
-        { "type": "point", "icon": "solar", "label": "CARA 1", "text": "TENAGA SOLAR", "variant": "card" },
-        { "type": "point", "icon": "plug", "label": "CARA 2", "text": "USB CHARGING", "variant": "card" },
-        { "type": "text", "text": "CAS *LEBIH FLEKSIBEL*", "size": "md", "color": "white" }
-      ]
+        {
+          "type": "fakta",
+          "label": "KELEBIHAN",
+          "number": 2
+        },
+        {
+          "type": "headline",
+          "text": [
+            "CAS",
+            "*DUA CARA*"
+          ],
+          "size": "md"
+        },
+        {
+          "type": "row",
+          "gap": 30,
+          "blocks": [
+            {
+              "type": "icon",
+              "icon": "solar",
+              "size": 220,
+              "color": "red"
+            },
+            {
+              "type": "headline",
+              "text": "+",
+              "size": "xl",
+              "align": "center"
+            },
+            {
+              "type": "icon",
+              "icon": "plug",
+              "size": 220,
+              "color": "red"
+            }
+          ],
+          "flex": [
+            1,
+            0.5,
+            1
+          ]
+        },
+        {
+          "type": "point",
+          "icon": "solar",
+          "label": "CARA 1",
+          "text": "TENAGA SOLAR",
+          "variant": "card"
+        },
+        {
+          "type": "point",
+          "icon": "plug",
+          "label": "CARA 2",
+          "text": "USB CHARGING",
+          "variant": "card"
+        },
+        {
+          "type": "text",
+          "text": "CAS *LEBIH FLEKSIBEL*",
+          "size": "md",
+          "color": "white"
+        }
+      ],
+      "layout": "middle",
+      "stagger": 0.5
     },
     {
       "note": "KELEBIHAN 3 - PAPARAN KUASA",
-      "duration": 4.6,
+      "duration": 5,
       "bg": "img/bg-biru.jpg",
       "blocks": [
-        { "type": "fakta", "label": "KELEBIHAN", "number": 3 },
-        { "type": "headline", "text": ["PAPARAN", "*KUASA PINTAR*"], "size": "md" },
-        { "type": "spacer", "size": 30 },
-        { "type": "battery", "value": 98, "label": "PANTAU BATERI DENGAN MUDAH" }
-      ]
+        {
+          "type": "fakta",
+          "label": "KELEBIHAN",
+          "number": 3
+        },
+        {
+          "type": "headline",
+          "text": [
+            "PAPARAN",
+            "*KUASA PINTAR*"
+          ],
+          "size": "md"
+        },
+        {
+          "type": "image",
+          "src": "img/paparan.png",
+          "style": "cutout",
+          "width": 0.55,
+          "align": "center",
+          "impact": true
+        },
+        {
+          "type": "battery",
+          "value": 98,
+          "label": "PANTAU BATERI DENGAN MUDAH"
+        }
+      ],
+      "layout": "middle"
     },
     {
       "note": "KELEBIHAN 4 - MOD + REMOTE",
-      "duration": 5,
+      "duration": 5.4,
       "transition": "slide",
       "bg": "img/bg-oren.jpg",
       "blocks": [
-        { "type": "fakta", "label": "KELEBIHAN", "number": 4 },
-        { "type": "headline", "text": ["4 MOD", "*PENCAHAYAAN*"], "size": "md" },
+        {
+          "type": "fakta",
+          "label": "KELEBIHAN",
+          "number": 4
+        },
+        {
+          "type": "headline",
+          "text": [
+            "4 MOD",
+            "*PENCAHAYAAN*"
+          ],
+          "size": "md"
+        },
         {
           "type": "row",
-          "flex": [0.55, 1],
+          "flex": [
+            0.6,
+            1
+          ],
           "gap": 40,
           "blocks": [
-            { "type": "image", "src": "img/remote.jpg", "width": 1, "tilt": -4, "style": "card" },
-            { "type": "point", "icon": "remote", "label": "SIAP DENGAN", "text": "ALAT KAWALAN JAUH", "variant": "plain", "mt": 20 }
+            {
+              "type": "image",
+              "src": "img/remote.jpg",
+              "width": 0.85,
+              "tilt": -4,
+              "style": "card",
+              "height": 600
+            },
+            {
+              "type": "point",
+              "icon": "remote",
+              "label": "SIAP DENGAN",
+              "text": "ALAT KAWALAN JAUH",
+              "variant": "plain",
+              "mt": 20
+            }
           ]
         },
-        { "type": "text", "text": "SESUAI UNTUK *PELBAGAI KEADAAN*", "size": "md", "color": "white" }
-      ]
+        {
+          "type": "text",
+          "text": "SESUAI UNTUK *PELBAGAI KEADAAN*",
+          "size": "md",
+          "color": "white"
+        }
+      ],
+      "layout": "middle"
     },
     {
       "note": "3 WARNA CAHAYA",
@@ -91,51 +287,160 @@
       "bg": "img/bg-biru.jpg",
       "particles": true,
       "blocks": [
-        { "type": "tag", "text": "PILIH IKUT CITA RASA" },
-        { "type": "headline", "text": ["3 WARNA", "*CAHAYA*"], "size": "lg" },
+        {
+          "type": "tag",
+          "text": "PILIH IKUT CITA RASA"
+        },
+        {
+          "type": "headline",
+          "text": [
+            "3 WARNA",
+            "*CAHAYA*"
+          ],
+          "size": "lg"
+        },
         {
           "type": "switcher",
           "src": "img/lampu.png",
-          "panel": { "x": 0.14, "y": 0.09, "w": 0.73, "h": 0.54 },
+          "panel": {
+            "x": 0.14,
+            "y": 0.09,
+            "w": 0.73,
+            "h": 0.54
+          },
           "every": 1.4,
           "items": [
-            { "label": "WARM", "sub": "3000K", "color": "#ffad42" },
-            { "label": "NEUTRAL", "sub": "4000K", "color": "#ffe2b8" },
-            { "label": "WHITE", "sub": "6500K", "color": "#dbe8ff" }
+            {
+              "label": "WARM",
+              "sub": "3000K",
+              "color": "#ffad42"
+            },
+            {
+              "label": "NEUTRAL",
+              "sub": "4000K",
+              "color": "#ffe2b8"
+            },
+            {
+              "label": "WHITE",
+              "sub": "6500K",
+              "color": "#dbe8ff"
+            }
           ]
         }
       ]
     },
     {
       "note": "POWER BANK",
-      "duration": 4.6,
+      "duration": 5,
       "transition": "glitch",
       "bg": "img/bg-oren.jpg",
       "blocks": [
-        { "type": "tag", "text": "BONUS FUNGSI", "variant": "white" },
-        { "type": "headline", "text": ["BOLEH JADI", "[POWER BANK]"], "size": "lg", "impact": true },
-        { "type": "spacer", "size": 20 },
-        { "type": "point", "icon": "zap", "label": "MASA KECEMASAN", "text": "CAS PERANTI ANDA", "variant": "red" },
-        { "type": "point", "icon": "battery", "label": "TAK PERLU RISAU", "text": "BATERI TELEFON HABIS", "variant": "card" }
-      ]
+        {
+          "type": "tag",
+          "text": "BONUS FUNGSI",
+          "variant": "white"
+        },
+        {
+          "type": "headline",
+          "text": [
+            "BOLEH JADI",
+            "[POWER BANK]"
+          ],
+          "size": "lg",
+          "impact": true
+        },
+        {
+          "type": "spacer",
+          "size": 20
+        },
+        {
+          "type": "point",
+          "icon": "zap",
+          "label": "MASA KECEMASAN",
+          "text": "CAS PERANTI ANDA",
+          "variant": "red"
+        },
+        {
+          "type": "point",
+          "icon": "battery",
+          "label": "TAK PERLU RISAU",
+          "text": "BATERI TELEFON HABIS",
+          "variant": "card"
+        },
+        {
+          "type": "product",
+          "src": "img/lampu.png",
+          "width": 0.62,
+          "glow": "#ffd8a8",
+          "panel": {
+            "x": 0.14,
+            "y": 0.09,
+            "w": 0.73,
+            "h": 0.54
+          },
+          "align": "center",
+          "mt": 10
+        }
+      ],
+      "layout": "middle"
     },
     {
       "note": "TAHAN LASAK + KEPERCAYAAN",
       "duration": 5.2,
       "bg": "img/bg-biru.jpg",
       "blocks": [
-        { "type": "headline", "text": ["BELI DENGAN", "*YAKIN*"], "size": "lg" },
+        {
+          "type": "headline",
+          "text": [
+            "BELI DENGAN",
+            "*YAKIN*"
+          ],
+          "size": "lg"
+        },
         {
           "type": "features",
           "items": [
-            { "icon": "drop", "title": "IP65", "sub": "Tahan lasak & kalis air" },
-            { "icon": "solar", "title": "Panel Solar", "sub": "Berkualiti tinggi" },
-            { "icon": "shield", "title": "Jaminan", "sub": "Kualiti terbaik" },
-            { "icon": "sun", "title": "240 LED", "sub": "2835 · lebih cerah" }
+            {
+              "icon": "drop",
+              "title": "IP65",
+              "sub": "Tahan lasak & kalis air"
+            },
+            {
+              "icon": "solar",
+              "title": "Panel Solar",
+              "sub": "Berkualiti tinggi"
+            },
+            {
+              "icon": "shield",
+              "title": "Jaminan",
+              "sub": "Kualiti terbaik"
+            },
+            {
+              "icon": "sun",
+              "title": "240 LED",
+              "sub": "2835 · lebih cerah"
+            }
           ]
         },
-        { "type": "badges", "items": [ { "icon": "factory", "text": "KILANG SENDIRI" }, { "icon": "flag", "text": "READY STOCK MALAYSIA" }, { "icon": "headset", "text": "SUPPORT 24/7" } ] }
-      ]
+        {
+          "type": "badges",
+          "items": [
+            {
+              "icon": "factory",
+              "text": "KILANG SENDIRI"
+            },
+            {
+              "icon": "flag",
+              "text": "READY STOCK MALAYSIA"
+            },
+            {
+              "icon": "headset",
+              "text": "SUPPORT 24/7"
+            }
+          ]
+        }
+      ],
+      "layout": "middle"
     },
     {
       "note": "CTA",
@@ -145,9 +450,34 @@
       "bg": "img/bg-oren.jpg",
       "particles": "#ffb070",
       "blocks": [
-        { "type": "product", "src": "img/lampu.png", "width": 0.7, "rays": true, "glow": "#ffe2b8", "panel": { "x": 0.14, "y": 0.09, "w": 0.73, "h": 0.54 } },
-        { "type": "headline", "text": ["TERANGKAN RUMAH,", "*JIMATKAN BIL.*"], "size": "md", "align": "center" },
-        { "type": "cta", "text": "ORDER SEKARANG", "sub": "READY STOCK MALAYSIA", "impact": true }
+        {
+          "type": "product",
+          "src": "img/lampu.png",
+          "width": 0.7,
+          "rays": true,
+          "glow": "#ffe2b8",
+          "panel": {
+            "x": 0.14,
+            "y": 0.09,
+            "w": 0.73,
+            "h": 0.54
+          }
+        },
+        {
+          "type": "headline",
+          "text": [
+            "TERANGKAN RUMAH,",
+            "*JIMATKAN BIL.*"
+          ],
+          "size": "md",
+          "align": "center"
+        },
+        {
+          "type": "cta",
+          "text": "ORDER SEKARANG",
+          "sub": "READY STOCK MALAYSIA",
+          "impact": true
+        }
       ]
     }
   ]

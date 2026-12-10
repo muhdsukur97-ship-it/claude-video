@@ -31,8 +31,9 @@ blok teks/kad yang terbina satu persatu.
 5. **Semak:** `npm run render -- projects/<nama> --check` (fail hilang, jenis blok salah, masa melebihi scene).
 6. **Uji frame:** `npm run render -- projects/<nama> --still 6.5 --scale 0.5` → `out/<nama>-6.5s.png`. Lihat gambar itu.
 7. **Render penuh:** `npm run render -- projects/<nama>` → `out/<nama>.mp4` dan `out/<nama>-preview.jpg`
-   (1 frame setiap scene). **Buka preview & semak**: teks bertindih, terkeluar kanvas, ruang kosong
-   melampau, kontras. Betulkan dan render semula.
+   (1 frame setiap scene, diambil pada 88% scene). **Buka preview & semak**: blok belum muncul (scene terlalu pendek),
+   teks bertindih, terkeluar kanvas, ruang kosong
+   melampau (isi dengan produk/ikon/`layout: "middle"`), kontras. Betulkan dan render semula.
 8. Hantar MP4 kepada pengguna & senaraikan apa yang boleh ditukar (muzik, logo, teks CTA).
 
 Render ±1–2 minit untuk video 45s. Pelayar dikesan automatik (`/opt/pw-browsers`) atau
@@ -55,7 +56,7 @@ Render ±1–2 minit untuk video 45s. Pelayar dikesan automatik (`/opt/pw-browse
     "bg": "img/foto.jpg",        // gambar/video latar (dimalapkan automatik). Kosong = navy
     "bgBrightness": 0.38, "bgBlur": 1.5,
     "illustration": true,        // lencana "ILUSTRASI"
-    "layout": "top",             // top | center
+    "layout": "top",             // top | middle (tengah menegak, rata kiri) | center
     "transition": "flash",
     "particles": true,           // atau warna "#ffb070"
     "stagger": 0.7,              // jarak auto antara blok (s)
