@@ -14,7 +14,7 @@ Rakam satu fail untuk setiap scene dan namakan ikut nombor scene: `scene01.mp3` 
 | 07 | 3 warna cahaya | Warna cahaya pun ada pilihan: warm, neutral, atau putih. Ikut citarasa korang. |
 | 08 | Power bank | Bonus lagi, lampu ni boleh jadi power bank. Masa kecemasan, boleh cas telefon korang. |
 | 09 | Beli dengan yakin | Kalis air IP65, panel solar berkualiti tinggi. Dari kilang sendiri, ready stock di Malaysia, dan ada support 24 jam. |
-| 10 | CTA: Order sekarang | Terangkan rumah, jimatkan bil. Order sekarang! |
+| 10 | CTA: Tekan bakul kuning | Terangkan rumah, jimatkan bil. Tekan bakul kuning sekarang! |
 
 Tips rakaman:
 - Rakam di bilik senyap. Telefon pun cukup, tapi dekatkan mulut kira-kira sejengkal dari mikrofon.
