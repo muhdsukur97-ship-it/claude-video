@@ -16,6 +16,9 @@ Rakam satu fail untuk setiap scene dan namakan ikut nombor scene: `scene01.mp3` 
 | 09 | Beli dengan yakin | Kalis air IP65, panel solar berkualiti tinggi. Dari kilang sendiri, ready stock di Malaysia, dan ada support 24 jam. |
 | 10 | CTA: Tekan bakul kuning | Terangkan rumah, jimatkan bil. Tekan bakul kuning sekarang! |
 
+Jika guna TTS (ElevenLabs dll.), tampal ayat sahaja **tanpa** "SCENE 01" dan seterusnya,
+kerana label itu akan dibaca sekali.
+
 Tips rakaman:
 - Rakam di bilik senyap. Telefon pun cukup, tapi dekatkan mulut kira-kira sejengkal dari mikrofon.
 - Nada bersemangat macam bercerita kepada kawan, bukan membaca.

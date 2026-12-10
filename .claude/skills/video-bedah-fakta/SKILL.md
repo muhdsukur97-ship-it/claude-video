@@ -39,6 +39,19 @@ blok teks/kad yang terbina satu persatu.
 Render ±1–2 minit untuk video 45s. Pelayar dikesan automatik (`/opt/pw-browsers`) atau
 `REMOTION_BROWSER_EXECUTABLE`. Pratonton interaktif: `npx remotion studio --public-dir projects/<nama> --props projects/<nama>/script.json`.
 
+## Suara latar (voiceover)
+
+- Beri pengguna skrip ayat **tanpa label scene** dalam teks yang akan dibaca (TTS seperti ElevenLabs akan
+  membaca "SCENE 01" juga). Pisahkan scene dengan baris kosong sahaja.
+- Paling mudah: satu fail suara setiap scene → `"audio": "vo/sceneNN.mp3"` dan buang `duration`
+  (render.mjs isi durasi = panjang audio + 0.5s).
+- Jika pengguna beri **satu fail panjang**: `python3 -I scripts/transcribe.py vo.mp3 words.json`
+  (cap masa setiap perkataan), cari sempadan scene, potong dengan `ffmpeg -ss A -to B` ke `vo/sceneNN.mp3`.
+  Buang bahagian yang tak patut ada (cth. label scene yang terbaca).
+- Selaraskan blok dengan perkataan: `at` = masa perkataan (dari awal klip) − 0.2s. Contoh: nombor
+  muncul tepat bila disebut, `switcher.every` ikut jarak antara perkataan pilihan.
+- Semak semula: transkrip video akhir, dan pastikan suara ±10 dB lebih kuat dari muzik (`music.duckTo`).
+
 ## Format `script.json`
 
 ```jsonc

@@ -7,7 +7,8 @@
   },
   "music": {
     "src": "music.mp3",
-    "volume": 0.4
+    "volume": 0.4,
+    "duckTo": 0.4
   },
   "sfx": {
     "pop": "sfx/pop.mp3",
@@ -19,7 +20,6 @@
   "scenes": [
     {
       "note": "HOOK",
-      "duration": 3.2,
       "bg": "img/bg-produk.jpg",
       "bgBrightness": 0.22,
       "bgBlur": 14,
@@ -27,7 +27,8 @@
       "blocks": [
         {
           "type": "tag",
-          "text": "MALAM GELAP GELITA?"
+          "text": "MALAM GELAP GELITA?",
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -37,13 +38,14 @@
             "[NAIK?]"
           ],
           "size": "xl",
-          "impact": true
+          "impact": true,
+          "at": 2.3
         }
-      ]
+      ],
+      "audio": "vo/scene01.mp3"
     },
     {
       "note": "REVEAL PRODUK",
-      "duration": 5,
       "transition": "flash",
       "bg": "img/bg-oren.jpg",
       "particles": true,
@@ -54,13 +56,15 @@
             "LAMPU SOLAR",
             "*FLOODLIGHT*"
           ],
-          "size": "lg"
+          "size": "lg",
+          "at": 1.7
         },
         {
           "type": "text",
           "text": "CERAH *•* JIMAT *•* TAHAN LAMA",
           "size": "md",
-          "color": "white"
+          "color": "white",
+          "at": 3.2
         },
         {
           "type": "product",
@@ -75,19 +79,21 @@
             "h": 0.54
           },
           "impact": true,
-          "mt": 30
+          "mt": 30,
+          "at": 0.5
         }
-      ]
+      ],
+      "audio": "vo/scene02.mp3"
     },
     {
       "note": "KELEBIHAN 1 - LED",
-      "duration": 5,
       "bg": "img/bg-biru.jpg",
       "blocks": [
         {
           "type": "fakta",
           "label": "KELEBIHAN",
-          "number": 1
+          "number": 1,
+          "at": 0.1
         },
         {
           "type": "stat",
@@ -95,14 +101,16 @@
           "value": 240,
           "suffix": " PCS",
           "label": "LED 2835",
-          "impact": true
+          "impact": true,
+          "at": 1.5
         },
         {
           "type": "point",
           "icon": "bulb",
           "label": "HASILNYA",
           "text": "*LEBIH CERAH*",
-          "variant": "card"
+          "variant": "card",
+          "at": 5.3
         },
         {
           "type": "product",
@@ -116,20 +124,22 @@
             "w": 0.73,
             "h": 0.54
           },
-          "mt": 20
+          "mt": 20,
+          "at": 5.9
         }
-      ]
+      ],
+      "audio": "vo/scene03.mp3"
     },
     {
       "note": "KELEBIHAN 2 - CAS",
-      "duration": 5.6,
       "transition": "zoom",
       "bg": "img/bg-oren.jpg",
       "blocks": [
         {
           "type": "fakta",
           "label": "KELEBIHAN",
-          "number": 2
+          "number": 2,
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -137,7 +147,8 @@
             "CAS",
             "*DUA CARA*"
           ],
-          "size": "md"
+          "size": "md",
+          "at": 0.9
         },
         {
           "type": "row",
@@ -166,41 +177,45 @@
             1,
             0.5,
             1
-          ]
+          ],
+          "at": 2.0
         },
         {
           "type": "point",
           "icon": "solar",
           "label": "CARA 1",
           "text": "TENAGA SOLAR",
-          "variant": "card"
+          "variant": "card",
+          "at": 2.4
         },
         {
           "type": "point",
           "icon": "plug",
           "label": "CARA 2",
           "text": "USB CHARGING",
-          "variant": "card"
+          "variant": "card",
+          "at": 4.4
         },
         {
           "type": "text",
           "text": "CAS *LEBIH FLEKSIBEL*",
           "size": "md",
-          "color": "white"
+          "color": "white",
+          "at": 5.0
         }
       ],
       "layout": "middle",
-      "stagger": 0.5
+      "audio": "vo/scene04.mp3"
     },
     {
       "note": "KELEBIHAN 3 - PAPARAN KUASA",
-      "duration": 5,
       "bg": "img/bg-biru.jpg",
       "blocks": [
         {
           "type": "fakta",
           "label": "KELEBIHAN",
-          "number": 3
+          "number": 3,
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -208,7 +223,8 @@
             "PAPARAN",
             "*KUASA PINTAR*"
           ],
-          "size": "md"
+          "size": "md",
+          "at": 0.8
         },
         {
           "type": "image",
@@ -216,26 +232,29 @@
           "style": "cutout",
           "width": 0.55,
           "align": "center",
-          "impact": true
+          "impact": true,
+          "at": 1.6
         },
         {
           "type": "battery",
           "value": 98,
-          "label": "PANTAU BATERI DENGAN MUDAH"
+          "label": "PANTAU BATERI DENGAN MUDAH",
+          "at": 2.9
         }
       ],
-      "layout": "middle"
+      "layout": "middle",
+      "audio": "vo/scene05.mp3"
     },
     {
       "note": "KELEBIHAN 4 - MOD + REMOTE",
-      "duration": 5.4,
       "transition": "slide",
       "bg": "img/bg-oren.jpg",
       "blocks": [
         {
           "type": "fakta",
           "label": "KELEBIHAN",
-          "number": 4
+          "number": 4,
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -243,7 +262,8 @@
             "4 MOD",
             "*PENCAHAYAAN*"
           ],
-          "size": "md"
+          "size": "md",
+          "at": 0.9
         },
         {
           "type": "row",
@@ -269,27 +289,30 @@
               "variant": "plain",
               "mt": 20
             }
-          ]
+          ],
+          "at": 3.0
         },
         {
           "type": "text",
           "text": "SESUAI UNTUK *PELBAGAI KEADAAN*",
           "size": "md",
-          "color": "white"
+          "color": "white",
+          "at": 4.7
         }
       ],
-      "layout": "middle"
+      "layout": "middle",
+      "audio": "vo/scene06.mp3"
     },
     {
       "note": "3 WARNA CAHAYA",
-      "duration": 6,
       "transition": "flash",
       "bg": "img/bg-biru.jpg",
       "particles": true,
       "blocks": [
         {
           "type": "tag",
-          "text": "PILIH IKUT CITA RASA"
+          "text": "PILIH IKUT CITA RASA",
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -297,7 +320,8 @@
             "3 WARNA",
             "*CAHAYA*"
           ],
-          "size": "lg"
+          "size": "lg",
+          "at": 0.5
         },
         {
           "type": "switcher",
@@ -308,7 +332,7 @@
             "w": 0.73,
             "h": 0.54
           },
-          "every": 1.4,
+          "every": 0.9,
           "items": [
             {
               "label": "WARM",
@@ -325,20 +349,22 @@
               "sub": "6500K",
               "color": "#dbe8ff"
             }
-          ]
+          ],
+          "at": 1.14
         }
-      ]
+      ],
+      "audio": "vo/scene07.mp3"
     },
     {
       "note": "POWER BANK",
-      "duration": 5,
       "transition": "glitch",
       "bg": "img/bg-oren.jpg",
       "blocks": [
         {
           "type": "tag",
           "text": "BONUS FUNGSI",
-          "variant": "white"
+          "variant": "white",
+          "at": 0.2
         },
         {
           "type": "headline",
@@ -347,25 +373,29 @@
             "[POWER BANK]"
           ],
           "size": "lg",
-          "impact": true
+          "impact": true,
+          "at": 1.3
         },
         {
           "type": "spacer",
-          "size": 20
+          "size": 20,
+          "at": 2.6
         },
         {
           "type": "point",
           "icon": "zap",
           "label": "MASA KECEMASAN",
           "text": "CAS PERANTI ANDA",
-          "variant": "red"
+          "variant": "red",
+          "at": 3.3
         },
         {
           "type": "point",
           "icon": "battery",
           "label": "TAK PERLU RISAU",
           "text": "BATERI TELEFON HABIS",
-          "variant": "card"
+          "variant": "card",
+          "at": 4.3
         },
         {
           "type": "product",
@@ -379,14 +409,15 @@
             "h": 0.54
           },
           "align": "center",
-          "mt": 10
+          "mt": 10,
+          "at": 2.2
         }
       ],
-      "layout": "middle"
+      "layout": "middle",
+      "audio": "vo/scene08.mp3"
     },
     {
       "note": "TAHAN LASAK + KEPERCAYAAN",
-      "duration": 5.2,
       "bg": "img/bg-biru.jpg",
       "blocks": [
         {
@@ -395,7 +426,8 @@
             "BELI DENGAN",
             "*YAKIN*"
           ],
-          "size": "lg"
+          "size": "lg",
+          "at": 0.1
         },
         {
           "type": "features",
@@ -420,7 +452,8 @@
               "title": "240 LED",
               "sub": "2835 · lebih cerah"
             }
-          ]
+          ],
+          "at": 0.9
         },
         {
           "type": "badges",
@@ -437,14 +470,15 @@
               "icon": "headset",
               "text": "SUPPORT 24/7"
             }
-          ]
+          ],
+          "at": 4.5
         }
       ],
-      "layout": "middle"
+      "layout": "middle",
+      "audio": "vo/scene09.mp3"
     },
     {
       "note": "CTA",
-      "duration": 5,
       "transition": "zoom",
       "layout": "center",
       "bg": "img/bg-oren.jpg",
@@ -461,7 +495,8 @@
             "y": 0.09,
             "w": 0.73,
             "h": 0.54
-          }
+          },
+          "at": 0.1
         },
         {
           "type": "headline",
@@ -470,15 +505,19 @@
             "*JIMATKAN BIL.*"
           ],
           "size": "md",
-          "align": "center"
+          "align": "center",
+          "at": 0.4
         },
         {
           "type": "cta",
           "text": "TEKAN BAKUL KUNING",
           "sub": "READY STOCK MALAYSIA",
-          "impact": true
+          "impact": true,
+          "at": 2.1
         }
-      ]
+      ],
+      "audio": "vo/scene10.mp3",
+      "duration": 5.5
     }
   ]
 }
