@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame } from "remotion";
 import type { Theme } from "../theme";
 import type { Script } from "../types";
-import { asset } from "./Blocks";
+import { asset } from "./asset";
 
 /** Bar atas (topik + label kanan) & logo bawah — kekal sepanjang video. */
 export const Chrome: React.FC<{ s: Script; t: Theme }> = ({ s, t }) => {

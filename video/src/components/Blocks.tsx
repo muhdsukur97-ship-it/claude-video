@@ -1,13 +1,15 @@
 import React from "react";
-import { Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Block, VsSide } from "../types";
 import type { Theme } from "../theme";
-import { W } from "../theme";
+import { W, alpha } from "../theme";
 import { useEnter, useRange } from "../anim";
 import { RichText } from "./RichText";
 import { Icon } from "./Icon";
 
-export const asset = (src: string) => (/^(https?:|data:)/.test(src) ? src : staticFile(src));
+export { asset } from "./asset";
+import { asset } from "./asset";
+import { Badges, Battery, Cta, Features, Product, Switcher } from "./ProductBlocks";
 
 export type Timed = { block: Block; start: number; children?: Timed[] };
 type BP<T extends Block["type"]> = { b: Extract<Block, { type: T }>; d: number; t: Theme };
@@ -98,7 +100,7 @@ const Fakta: React.FC<BP<"fakta">> = ({ b, d, t }) => {
         style={{
           height: 4,
           marginTop: 18,
-          background: `linear-gradient(90deg, ${t.red}, ${t.red} 55%, rgba(227,23,45,0))`,
+          background: `linear-gradient(90deg, ${t.red}, ${t.red} 55%, ${alpha(t.red,0)})`,
           transform: `scaleX(${line})`,
           transformOrigin: "left",
         }}
@@ -134,7 +136,7 @@ const Point: React.FC<BP<"point">> = ({ b, d, t }) => {
     v === "plain"
       ? "transparent"
       : v === "red"
-      ? `linear-gradient(90deg, rgba(227,23,45,0.28), rgba(227,23,45,0.04))`
+      ? `linear-gradient(90deg, ${alpha(t.red,0.28)}, ${alpha(t.red,0.04)})`
       : `linear-gradient(90deg, ${t.card}, rgba(22,33,58,0.15))`;
   return (
     <Rise d={d} x={-40} y={0} style={{ width: "100%" }}>
@@ -178,8 +180,8 @@ const Stat: React.FC<BP<"stat">> = ({ b, d, t }) => {
       <div
         style={{
           padding: "30px 40px 32px",
-          background: red ? "rgba(120,10,24,0.42)" : t.card,
-          border: `2px solid ${red ? "rgba(227,23,45,0.65)" : t.cardBorder}`,
+          background: red ? alpha(t.red,0.22) : t.card,
+          border: `2px solid ${red ? alpha(t.red,0.65) : t.cardBorder}`,
           borderRadius: 8,
         }}
       >
@@ -216,12 +218,12 @@ const Quote: React.FC<BP<"quote">> = ({ b, d, t }) => {
       <div
         style={{
           padding: "24px 34px 28px",
-          background: red ? "rgba(110,8,22,0.45)" : t.card,
-          border: `2px solid ${red ? "rgba(227,23,45,0.6)" : t.cardBorder}`,
+          background: red ? alpha(t.red,0.22) : t.card,
+          border: `2px solid ${red ? alpha(t.red,0.6) : t.cardBorder}`,
           borderRadius: 6,
         }}
       >
-        {b.label && <div style={{ ...labelStyle(t, 21, red ? "#ff9aa5" : t.muted), marginBottom: 6 }}>{b.label}</div>}
+        {b.label && <div style={{ ...labelStyle(t, 21, red ? t.red : t.muted), marginBottom: 6 }}>{b.label}</div>}
         <RichText text={b.text} t={t} delay={d + 5} fontSize={104} stagger={3} />
       </div>
     </Rise>
@@ -324,7 +326,7 @@ const Timeline: React.FC<BP<"timeline">> = ({ b, d, t }) => {
                   height: 36,
                   borderRadius: 36,
                   background: hl ? t.red : t.navy,
-                  border: `4px solid ${hl ? "#ff5a6b" : "#7d97d0"}`,
+                  border: `4px solid ${hl ? t.red : "#7d97d0"}`,
                   boxShadow: hl ? `0 0 30px ${t.red}` : "none",
                   transform: `scale(${0.4 + 0.6 * o})`,
                 }}
@@ -414,7 +416,7 @@ const Divider: React.FC<BP<"divider">> = ({ b, d, t }) => {
       style={{
         width: `${(b.width ?? 1) * 100}%`,
         height: 4,
-        background: `linear-gradient(90deg, ${t.red}, ${t.red} 60%, rgba(227,23,45,0.1))`,
+        background: `linear-gradient(90deg, ${t.red}, ${t.red} 60%, ${alpha(t.red,0.1)})`,
         transform: `scaleX(${p})`,
         transformOrigin: "left",
       }}
@@ -438,6 +440,12 @@ export const BlockView: React.FC<{ item: Timed; t: Theme }> = ({ item, t }) => {
     case "text": return <Text b={b} d={d} t={t} />;
     case "icon": return <IconBlock b={b} d={d} t={t} />;
     case "divider": return <Divider b={b} d={d} t={t} />;
+    case "product": return <Product b={b} d={d} t={t} />;
+    case "switcher": return <Switcher b={b} d={d} t={t} />;
+    case "features": return <Features b={b} d={d} t={t} />;
+    case "badges": return <Badges b={b} d={d} t={t} />;
+    case "cta": return <Cta b={b} d={d} t={t} />;
+    case "battery": return <Battery b={b} d={d} t={t} />;
     case "spacer": return <div style={{ height: b.size ?? 40 }} />;
     case "row":
       return (

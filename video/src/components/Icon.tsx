@@ -113,6 +113,76 @@ const P: Record<IconName, React.ReactNode> = {
       <path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" />
     </>
   ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />,
+  battery: (
+    <>
+      <rect x="2.5" y="7" width="17" height="10" rx="2" />
+      <path d="M22 10.5v3M6 10v4M9.5 10v4M13 10v4" />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" />
+    </>
+  ),
+  solar: (
+    <>
+      <path d="M4 10h16l2 8H2l2-8z" />
+      <path d="M3 14h18M9 10l-1 8M15 10l1 8M12 18v3M8 21h8" />
+      <path d="M12 2v3M6.5 4.5l1.5 1.5M17.5 4.5L16 6" />
+    </>
+  ),
+  drop: <path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z" />,
+  plug: <path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0V8zM12 17v4" />,
+  factory: (
+    <>
+      <path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3z" />
+      <path d="M7 17h2M12 17h2M17 17h1" />
+    </>
+  ),
+  headset: (
+    <>
+      <path d="M4 14v-2a8 8 0 0116 0v2" />
+      <rect x="3" y="14" width="4" height="6" rx="1.5" />
+      <rect x="17" y="14" width="4" height="6" rx="1.5" />
+    </>
+  ),
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
+  cart: (
+    <>
+      <path d="M3 4h2.5l2.2 11h10.8l2-8H6.3" />
+      <circle cx="9" cy="19.5" r="1.5" />
+      <circle cx="17" cy="19.5" r="1.5" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2 6h12v10H2zM14 10h4l3 3v3h-7" />
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="17" cy="18" r="2" />
+    </>
+  ),
+  remote: (
+    <>
+      <rect x="7" y="2.5" width="10" height="19" rx="3" />
+      <circle cx="12" cy="7" r="1.6" />
+      <path d="M10 12h4M10 15h4M10 18h4" />
+    </>
+  ),
+  sparkle: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />,
+  gift: (
+    <>
+      <rect x="3" y="8" width="18" height="5" />
+      <path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z" />
+    </>
+  ),
   star: <path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9L12 3z" />,
 };
 

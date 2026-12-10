@@ -34,7 +34,7 @@ const probe = (f) => {
 };
 
 // ---- semak & lengkapkan ----
-const KNOWN = ["tag", "headline", "fakta", "point", "stat", "quote", "image", "timeline", "vs", "case", "text", "icon", "divider", "spacer", "row"];
+const KNOWN = ["tag", "headline", "fakta", "point", "stat", "quote", "image", "timeline", "vs", "case", "text", "icon", "divider", "spacer", "row", "product", "switcher", "features", "badges", "cta", "battery"];
 const problems = [];
 const checkAsset = (p, where) => {
   if (!p || /^(https?:|data:)/.test(p)) return;
@@ -49,7 +49,7 @@ const walk = (blocks, where) =>
   blocks.forEach((b, j) => {
     const w = `${where} blok ${j + 1} (${b.type})`;
     if (!KNOWN.includes(b.type)) problems.push(`${w}: jenis blok tak dikenali`);
-    if (b.type === "image") checkAsset(b.src, w);
+    if (["image", "product", "switcher"].includes(b.type)) checkAsset(b.src, w);
     if (b.type === "vs") [b.left, b.right].forEach((s) => checkAsset(s?.src, w));
     if (b.type === "row") walk(b.blocks ?? [], w);
     if (b.sfx) checkAsset(b.sfx, w);
