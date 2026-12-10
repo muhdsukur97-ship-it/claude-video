@@ -1,0 +1,92 @@
+{
+  "topic": "MITOS KOPI",
+  "brand": { "rightLabel": "BEDAH FAKTA", "logoText": "LOGO\nANDA" },
+  "music": { "src": "music.mp3", "volume": 0.35 },
+  "sfx": { "pop": "sfx/pop.mp3", "whoosh": "sfx/whoosh.mp3", "volume": 0.45 },
+  "scenes": [
+    {
+      "duration": 3,
+      "bg": "img/bg1.jpg",
+      "illustration": true,
+      "blocks": [
+        { "type": "tag", "text": "RAMAI PERCAYA" },
+        { "type": "headline", "text": "[KOPI BAHAYA]", "size": "xl" }
+      ]
+    },
+    {
+      "duration": 4,
+      "bg": "img/bg2.jpg",
+      "blocks": [
+        { "type": "vs", "left": { "text": "MITOS", "color": "#1b2f6b" }, "right": { "text": "FAKTA", "color": "#e3172d" } },
+        { "type": "spacer", "size": 30 },
+        { "type": "headline", "text": "SIAPA *SEBENARNYA* BETUL?", "size": "sm", "align": "center" },
+        { "type": "text", "text": "KITA BEDAH SATU PERSATU", "size": "sm", "align": "center" }
+      ]
+    },
+    {
+      "duration": 4.5,
+      "bg": "img/bg2.jpg",
+      "blocks": [
+        { "type": "fakta", "number": 1 },
+        { "type": "point", "icon": "x", "label": "MITOS", "text": "KOPI BUAT DEHIDRASI" },
+        { "type": "point", "icon": "check", "label": "FAKTA", "text": "TAK BAGI PEMINUM TETAP", "variant": "red" }
+      ]
+    },
+    {
+      "duration": 5,
+      "bg": "img/bg3.jpg",
+      "blocks": [
+        { "type": "tag", "text": "SECAWAN KOPI BANCUH · 240ML", "variant": "outline" },
+        { "type": "headline", "text": ["KAFEIN", "*SECAWAN*"] },
+        { "type": "stat", "icon": "flask", "value": 95, "suffix": "MG", "label": "PURATA KAFEIN" },
+        { "type": "stat", "icon": "alert", "value": 400, "suffix": "MG", "label": "HAD HARIAN DEWASA SIHAT", "variant": "red" }
+      ]
+    },
+    {
+      "duration": 4.5,
+      "bg": "img/bg3.jpg",
+      "blocks": [
+        { "type": "timeline", "items": [ { "year": "7 PAGI", "label": "MINUM SECAWAN" }, { "year": "12 TGH", "label": "SEPARUH KAFEIN MASIH ADA" } ] },
+        { "type": "spacer", "size": 40 },
+        { "type": "headline", "text": "SEBAB ITU KOPI *PETANG* GANGGU TIDUR?", "size": "md", "align": "center" }
+      ]
+    },
+    {
+      "duration": 4.5,
+      "bg": "img/bg4.jpg",
+      "blocks": [
+        { "type": "quote", "label": "BILA ORANG KATA", "text": "“KOPI TAK ADA KHASIAT”" },
+        { "type": "quote", "label": "HAKIKATNYA", "text": "“KAYA ANTIOKSIDAN”", "variant": "red" }
+      ]
+    },
+    {
+      "duration": 4.5,
+      "bg": "img/bg1.jpg",
+      "illustration": true,
+      "blocks": [
+        { "type": "case", "label": "MITOS 03/03", "tag": "TIDUR" },
+        { "type": "image", "src": "img/kad.jpg", "width": 0.8, "tilt": -2, "caption": "Contoh kapsyen di bawah gambar" },
+        { "type": "text", "text": "PAKAR SARAN ELAK KAFEIN", "size": "sm", "mt": 10 },
+        { "type": "headline", "text": "6 JAM {SEBELUM TIDUR}", "size": "md" }
+      ]
+    },
+    {
+      "duration": 4.5,
+      "bg": "img/bg4.jpg",
+      "blocks": [
+        { "type": "headline", "text": ["KOPI BUKAN", "*MUSUH.*"], "size": "lg" },
+        { "type": "divider" },
+        { "type": "headline", "text": ["MASALAHNYA", "{BERAPA BANYAK}", "[KITA MINUM]"], "size": "md" }
+      ]
+    },
+    {
+      "duration": 4,
+      "layout": "center",
+      "blocks": [
+        { "type": "icon", "icon": "scale" },
+        { "type": "headline", "text": "MINUM BERPADA,", "size": "sm", "align": "center" },
+        { "type": "headline", "text": ["NIKMAT", "[TANPA RISAU.]"], "size": "md", "align": "center" }
+      ]
+    }
+  ]
+}

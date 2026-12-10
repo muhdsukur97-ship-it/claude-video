@@ -1,0 +1,25 @@
+{
+  "name": "bedah-fakta-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template video explainer gaya 'bedah fakta' (9:16) dibina dengan Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node scripts/render.mjs",
+    "still": "node scripts/render.mjs --still",
+    "new": "node scripts/new.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "topic": "TOPIK VIDEO ANDA",
+  "brand": { "rightLabel": "BEDAH FAKTA", "logoText": "LOGO\nANDA" },
+  "music": { "src": "music.mp3", "volume": 0.35 },
+  "sfx": { "pop": "sfx/pop.mp3", "whoosh": "sfx/whoosh.mp3", "volume": 0.5 },
+  "scenes": [
+    {
+      "duration": 3.5,
+      "blocks": [
+        { "type": "tag", "text": "RAMAI PERCAYA" },
+        { "type": "headline", "text": "[TAJUK BESAR]", "size": "xl" }
+      ]
+    },
+    {
+      "duration": 4,
+      "blocks": [
+        { "type": "fakta", "number": 1 },
+        { "type": "point", "icon": "x", "label": "LABEL KECIL", "text": "POIN PERTAMA" },
+        { "type": "point", "icon": "x", "label": "LABEL KECIL", "text": "POIN KEDUA" }
+      ]
+    },
+    {
+      "duration": 4,
+      "layout": "center",
+      "blocks": [
+        { "type": "icon", "icon": "scale" },
+        { "type": "headline", "text": ["AYAT PENUTUP", "[DALAM KOTAK MERAH.]"], "size": "md", "align": "center" }
+      ]
+    }
+  ]
+}
